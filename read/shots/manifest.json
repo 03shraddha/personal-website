@@ -1,0 +1,2026 @@
+{
+  "1": {
+    "status": "ok",
+    "file": "1.webp",
+    "host": "conspicuouscognition.com",
+    "capturedAt": "2026-11-22T06:57:33.204Z"
+  },
+  "2": {
+    "status": "ok",
+    "file": "2.webp",
+    "host": "theatlantic.com",
+    "capturedAt": "2026-11-22T06:57:35.295Z"
+  },
+  "3": {
+    "status": "ok",
+    "file": "3.webp",
+    "host": "technologyreview.com",
+    "capturedAt": "2026-11-22T06:57:36.626Z"
+  },
+  "4": {
+    "status": "ok",
+    "file": "4.webp",
+    "host": "theconversation.com",
+    "capturedAt": "2026-11-22T06:57:39.030Z"
+  },
+  "5": {
+    "status": "cover",
+    "file": "5.webp",
+    "host": "notboring.co",
+    "capturedAt": "2026-11-22T08:18:28.493Z",
+    "method": "cover"
+  },
+  "8": {
+    "status": "cover",
+    "file": "8.webp",
+    "host": "economist.com",
+    "capturedAt": "2026-11-22T08:30:35.438Z",
+    "method": "cover"
+  },
+  "9": {
+    "status": "ok",
+    "file": "9.webp",
+    "host": "businessinsider.com",
+    "capturedAt": "2026-11-22T06:57:52.575Z"
+  },
+  "10": {
+    "status": "cover",
+    "file": "10.webp",
+    "host": "x.com",
+    "capturedAt": "2026-11-22T12:05:09.496Z",
+    "method": "xarticle"
+  },
+  "11": {
+    "status": "ok",
+    "file": "11.webp",
+    "host": "theatlantic.com",
+    "capturedAt": "2026-11-22T06:57:56.766Z"
+  },
+  "12": {
+    "status": "ok",
+    "file": "12.webp",
+    "host": "newyorker.com",
+    "capturedAt": "2026-11-22T06:57:57.090Z"
+  },
+  "13": {
+    "status": "ok",
+    "file": "13.webp",
+    "host": "thedailybrief.zerodha.com",
+    "capturedAt": "2026-11-22T06:58:15.565Z"
+  },
+  "14": {
+    "status": "ok",
+    "file": "14.webp",
+    "host": "substack.com",
+    "capturedAt": "2026-11-22T06:57:30.248Z"
+  },
+  "15": {
+    "status": "ok",
+    "file": "15.webp",
+    "host": "aeon.co",
+    "capturedAt": "2026-11-22T06:58:06.245Z"
+  },
+  "16": {
+    "status": "ok",
+    "file": "16.webp",
+    "host": "henrikkarlsson.xyz",
+    "capturedAt": "2026-11-22T06:58:09.640Z"
+  },
+  "17": {
+    "status": "ok",
+    "file": "17.webp",
+    "host": "ratsfromrocks.substack.com",
+    "capturedAt": "2026-11-22T06:58:09.725Z"
+  },
+  "19": {
+    "status": "ok",
+    "file": "19.webp",
+    "host": "newslaundry.com",
+    "capturedAt": "2026-11-22T06:58:16.708Z"
+  },
+  "20": {
+    "status": "ok",
+    "file": "20.webp",
+    "host": "washingtonpost.com",
+    "capturedAt": "2026-11-22T08:19:41.862Z",
+    "method": "chrome"
+  },
+  "21": {
+    "status": "ok",
+    "file": "21.webp",
+    "host": "substack.com",
+    "capturedAt": "2026-11-22T06:58:21.715Z"
+  },
+  "22": {
+    "status": "ok",
+    "file": "22.webp",
+    "host": "viksnewsletter.com",
+    "capturedAt": "2026-11-22T06:58:22.302Z"
+  },
+  "23": {
+    "status": "ok",
+    "file": "23.webp",
+    "host": "sashachapin.substack.com",
+    "capturedAt": "2026-11-22T06:58:27.752Z"
+  },
+  "24": {
+    "status": "ok",
+    "file": "24.webp",
+    "host": "velvetnoise.substack.com",
+    "capturedAt": "2026-11-22T06:58:27.944Z"
+  },
+  "25": {
+    "status": "cover",
+    "file": "25.webp",
+    "host": "beautyofsaas.com",
+    "capturedAt": "2026-11-22T08:19:44.952Z",
+    "method": "cover"
+  },
+  "26": {
+    "status": "ok",
+    "file": "26.webp",
+    "host": "richardren.substack.com",
+    "capturedAt": "2026-11-22T06:58:34.036Z"
+  },
+  "27": {
+    "status": "ok",
+    "file": "27.webp",
+    "host": "marcuschua.substack.com",
+    "capturedAt": "2026-11-22T06:58:40.044Z"
+  },
+  "28": {
+    "status": "ok",
+    "file": "28.webp",
+    "host": "sameeramaruvada.substack.com",
+    "capturedAt": "2026-11-22T06:58:45.421Z"
+  },
+  "30": {
+    "status": "ok",
+    "file": "30.webp",
+    "host": "ruima.substack.com",
+    "capturedAt": "2026-11-22T06:58:51.439Z"
+  },
+  "31": {
+    "status": "ok",
+    "file": "31.webp",
+    "host": "thegreyswan.substack.com",
+    "capturedAt": "2026-11-22T06:58:57.369Z"
+  },
+  "32": {
+    "status": "ok",
+    "file": "32.webp",
+    "host": "newsletter.theindianotes.com",
+    "capturedAt": "2026-11-22T06:59:03.277Z"
+  },
+  "33": {
+    "status": "youtube",
+    "file": "33.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:59:09.412Z"
+  },
+  "34": {
+    "status": "youtube",
+    "file": "34.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:59:09.921Z"
+  },
+  "35": {
+    "status": "youtube",
+    "file": "35.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:59:10.135Z"
+  },
+  "36": {
+    "status": "youtube",
+    "file": "36.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:57:30.116Z"
+  },
+  "38": {
+    "status": "ok",
+    "file": "38.webp",
+    "host": "time.com",
+    "capturedAt": "2026-11-22T06:57:17.685Z"
+  },
+  "39": {
+    "status": "ok",
+    "file": "39.webp",
+    "host": "noemamag.com",
+    "capturedAt": "2026-11-22T06:57:23.330Z"
+  },
+  "40": {
+    "status": "ok",
+    "file": "40.webp",
+    "host": "johnsalvatier.org",
+    "capturedAt": "2026-11-22T06:57:24.000Z"
+  },
+  "41": {
+    "status": "ok",
+    "file": "41.webp",
+    "host": "dwarkesh.com",
+    "capturedAt": "2026-11-22T06:57:27.353Z"
+  },
+  "42": {
+    "status": "ok",
+    "file": "42.webp",
+    "host": "lawfaremedia.org",
+    "capturedAt": "2026-11-22T06:57:28.886Z"
+  },
+  "44": {
+    "status": "youtube",
+    "file": "44.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:57:29.927Z"
+  },
+  "45": {
+    "status": "youtube",
+    "file": "45.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:57:29.451Z"
+  },
+  "46": {
+    "status": "ok",
+    "file": "46.webp",
+    "host": "bloodknife.com",
+    "capturedAt": "2026-11-22T06:57:12.336Z"
+  },
+  "47": {
+    "status": "ok",
+    "file": "47.webp",
+    "host": "open.substack.com",
+    "capturedAt": "2026-11-22T06:57:10.843Z"
+  },
+  "48": {
+    "status": "ok",
+    "file": "48.webp",
+    "host": "henrikkarlsson.xyz",
+    "capturedAt": "2026-11-22T06:57:05.536Z"
+  },
+  "49": {
+    "status": "ok",
+    "file": "49.webp",
+    "host": "ft.com",
+    "capturedAt": "2026-11-22T08:41:25.260Z",
+    "method": "chrome"
+  },
+  "50": {
+    "status": "cover",
+    "file": "50.webp",
+    "host": "theatlantic.com",
+    "capturedAt": "2026-11-22T11:55:47.767Z",
+    "method": "cover"
+  },
+  "51": {
+    "status": "ok",
+    "file": "51.webp",
+    "host": "shumer.dev",
+    "capturedAt": "2026-11-22T06:57:00.483Z"
+  },
+  "53": {
+    "status": "ok",
+    "file": "53.webp",
+    "host": "newindianexpress.com",
+    "capturedAt": "2026-11-22T06:56:55.528Z"
+  },
+  "55": {
+    "status": "ok",
+    "file": "55.webp",
+    "host": "eviemagazine.com",
+    "capturedAt": "2026-11-22T06:56:50.217Z"
+  },
+  "56": {
+    "status": "ok",
+    "file": "56.webp",
+    "host": "derekthompson.org",
+    "capturedAt": "2026-11-22T06:56:36.280Z"
+  },
+  "57": {
+    "status": "ok",
+    "file": "57.webp",
+    "host": "wired.com",
+    "capturedAt": "2026-11-22T06:56:38.713Z"
+  },
+  "58": {
+    "status": "ok",
+    "file": "58.webp",
+    "host": "open.substack.com",
+    "capturedAt": "2026-11-22T06:56:43.866Z"
+  },
+  "59": {
+    "status": "ok",
+    "file": "59.webp",
+    "host": "bigthink.com",
+    "capturedAt": "2026-11-22T06:56:34.942Z"
+  },
+  "60": {
+    "status": "ok",
+    "file": "60.webp",
+    "host": "open.substack.com",
+    "capturedAt": "2026-11-22T06:56:32.269Z"
+  },
+  "61": {
+    "status": "ok",
+    "file": "61.webp",
+    "host": "ben-evans.com",
+    "capturedAt": "2026-11-22T06:56:31.906Z"
+  },
+  "62": {
+    "status": "youtube",
+    "file": "62.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:57:17.231Z"
+  },
+  "63": {
+    "status": "cover",
+    "file": "63.webp",
+    "host": "ft.com",
+    "capturedAt": "2026-11-22T08:40:07.410Z",
+    "method": "cover"
+  },
+  "64": {
+    "status": "youtube",
+    "file": "64.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:56:31.867Z"
+  },
+  "66": {
+    "status": "ok",
+    "file": "66.webp",
+    "host": "asimov.press",
+    "capturedAt": "2026-11-22T06:56:23.644Z"
+  },
+  "67": {
+    "status": "ok",
+    "file": "67.webp",
+    "host": "poetryfoundation.org",
+    "capturedAt": "2026-11-22T06:56:25.018Z"
+  },
+  "68": {
+    "status": "youtube",
+    "file": "68.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:56:27.480Z"
+  },
+  "69": {
+    "status": "ok",
+    "file": "69.webp",
+    "host": "lilyslynch.com",
+    "capturedAt": "2026-11-22T06:56:21.421Z"
+  },
+  "70": {
+    "status": "ok",
+    "file": "70.webp",
+    "host": "x.com",
+    "capturedAt": "2026-11-22T08:37:28.328Z",
+    "method": "xembed"
+  },
+  "71": {
+    "status": "ok",
+    "file": "71.webp",
+    "host": "substack.com",
+    "capturedAt": "2026-11-22T06:56:11.029Z"
+  },
+  "72": {
+    "status": "youtube",
+    "file": "72.webp",
+    "host": "youtu.be",
+    "capturedAt": "2026-11-22T06:56:14.577Z"
+  },
+  "73": {
+    "status": "ok",
+    "file": "73.webp",
+    "host": "substack.com",
+    "capturedAt": "2026-11-22T06:56:15.096Z"
+  },
+  "74": {
+    "status": "ok",
+    "file": "74.webp",
+    "host": "substack.com",
+    "capturedAt": "2026-11-22T06:56:16.254Z"
+  },
+  "75": {
+    "status": "ok",
+    "file": "75.webp",
+    "host": "thedailybrief.zerodha.com",
+    "capturedAt": "2026-11-22T06:56:17.934Z"
+  },
+  "76": {
+    "status": "cover",
+    "file": "76.webp",
+    "host": "x.com",
+    "capturedAt": "2026-11-22T12:05:08.878Z",
+    "method": "xarticle"
+  },
+  "77": {
+    "status": "cover",
+    "file": "77.webp",
+    "host": "x.com",
+    "capturedAt": "2026-11-22T12:05:08.691Z",
+    "method": "xarticle"
+  },
+  "78": {
+    "status": "cover",
+    "file": "78.webp",
+    "host": "x.com",
+    "capturedAt": "2026-11-22T12:05:08.670Z",
+    "method": "xarticle"
+  },
+  "79": {
+    "status": "cover",
+    "file": "79.webp",
+    "host": "economist.com",
+    "capturedAt": "2026-11-22T08:18:10.058Z",
+    "method": "cover"
+  },
+  "81": {
+    "status": "fallback",
+    "file": null,
+    "host": "archive.is",
+    "capturedAt": "2026-11-22T08:30:27.233Z",
+    "reason": "cover: no og:image"
+  },
+  "82": {
+    "status": "ok",
+    "file": "82.webp",
+    "host": "substack.com",
+    "capturedAt": "2026-11-22T06:56:07.285Z"
+  },
+  "83": {
+    "status": "ok",
+    "file": "83.webp",
+    "host": "substack.com",
+    "capturedAt": "2026-11-22T06:56:10.301Z"
+  },
+  "84": {
+    "status": "youtube",
+    "file": "84.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:56:03.995Z"
+  },
+  "85": {
+    "status": "cover",
+    "file": "85.webp",
+    "host": "nytimes.com",
+    "capturedAt": "2026-11-22T08:17:57.290Z",
+    "method": "cover"
+  },
+  "86": {
+    "status": "ok",
+    "file": "86.webp",
+    "host": "interconnect.substack.com",
+    "capturedAt": "2026-11-22T06:55:59.080Z"
+  },
+  "87": {
+    "status": "ok",
+    "file": "87.webp",
+    "host": "thedailybrief.zerodha.com",
+    "capturedAt": "2026-11-22T06:56:03.473Z"
+  },
+  "88": {
+    "status": "youtube",
+    "file": "88.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:56:03.259Z"
+  },
+  "89": {
+    "status": "youtube",
+    "file": "89.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:56:02.974Z"
+  },
+  "90": {
+    "status": "youtube",
+    "file": "90.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:55:58.926Z"
+  },
+  "92": {
+    "status": "ok",
+    "file": "92.webp",
+    "host": "hackernoon.com",
+    "capturedAt": "2026-11-22T06:55:53.838Z"
+  },
+  "93": {
+    "status": "youtube",
+    "file": "93.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:55:54.117Z"
+  },
+  "94": {
+    "status": "youtube",
+    "file": "94.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:55:58.735Z"
+  },
+  "95": {
+    "status": "ok",
+    "file": "95.webp",
+    "host": "substack.com",
+    "capturedAt": "2026-11-22T06:55:54.967Z"
+  },
+  "96": {
+    "status": "youtube",
+    "file": "96.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:55:54.541Z"
+  },
+  "97": {
+    "status": "cover",
+    "file": "97.webp",
+    "host": "x.com",
+    "capturedAt": "2026-11-22T12:05:07.370Z",
+    "method": "xarticle"
+  },
+  "98": {
+    "status": "cover",
+    "file": "98.webp",
+    "host": "x.com",
+    "capturedAt": "2026-11-22T12:05:07.954Z",
+    "method": "xarticle"
+  },
+  "99": {
+    "status": "cover",
+    "file": "99.webp",
+    "host": "x.com",
+    "capturedAt": "2026-11-22T12:05:07.241Z",
+    "method": "xarticle"
+  },
+  "100": {
+    "status": "ok",
+    "file": "100.webp",
+    "host": "open.substack.com",
+    "capturedAt": "2026-11-22T06:55:46.358Z"
+  },
+  "101": {
+    "status": "ok",
+    "file": "101.webp",
+    "host": "thepointmag.com",
+    "capturedAt": "2026-11-22T06:55:48.056Z"
+  },
+  "102": {
+    "status": "ok",
+    "file": "102.webp",
+    "host": "substack.com",
+    "capturedAt": "2026-11-22T06:55:41.425Z"
+  },
+  "103": {
+    "status": "ok",
+    "file": "103.webp",
+    "host": "substack.com",
+    "capturedAt": "2026-11-22T06:55:34.497Z"
+  },
+  "104": {
+    "status": "youtube",
+    "file": "104.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:55:40.775Z"
+  },
+  "105": {
+    "status": "ok",
+    "file": "105.webp",
+    "host": "theprint.in",
+    "capturedAt": "2026-11-22T06:55:34.233Z"
+  },
+  "106": {
+    "status": "cover",
+    "file": "106.webp",
+    "host": "x.com",
+    "capturedAt": "2026-11-22T08:37:20.126Z",
+    "method": "cover"
+  },
+  "107": {
+    "status": "cover",
+    "file": "107.webp",
+    "host": "cepr.org",
+    "capturedAt": "2026-11-22T08:17:44.437Z",
+    "method": "cover"
+  },
+  "108": {
+    "status": "cover",
+    "file": "108.webp",
+    "host": "x.com",
+    "capturedAt": "2026-11-22T12:05:07.134Z",
+    "method": "xarticle"
+  },
+  "109": {
+    "status": "ok",
+    "file": "109.webp",
+    "host": "platformer.news",
+    "capturedAt": "2026-11-22T06:55:29.722Z"
+  },
+  "110": {
+    "status": "cover",
+    "file": "110.webp",
+    "host": "bloomberg.com",
+    "capturedAt": "2026-11-22T08:30:23.958Z",
+    "method": "cover"
+  },
+  "111": {
+    "status": "youtube",
+    "file": "111.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:55:22.129Z"
+  },
+  "112": {
+    "status": "ok",
+    "file": "112.webp",
+    "host": "openai.com",
+    "capturedAt": "2026-11-22T06:55:27.601Z"
+  },
+  "113": {
+    "status": "ok",
+    "file": "113.webp",
+    "host": "wsj.com",
+    "capturedAt": "2026-11-22T08:17:32.960Z",
+    "method": "chrome"
+  },
+  "114": {
+    "status": "youtube",
+    "file": "114.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:55:25.087Z"
+  },
+  "115": {
+    "status": "cover",
+    "file": "115.webp",
+    "host": "x.com",
+    "capturedAt": "2026-11-22T12:05:06.339Z",
+    "method": "xarticle"
+  },
+  "116": {
+    "status": "cover",
+    "file": "116.webp",
+    "host": "x.com",
+    "capturedAt": "2026-11-22T12:05:06.513Z",
+    "method": "xarticle"
+  },
+  "117": {
+    "status": "ok",
+    "file": "117.webp",
+    "host": "open.substack.com",
+    "capturedAt": "2026-11-22T06:55:22.882Z"
+  },
+  "118": {
+    "status": "ok",
+    "file": "118.webp",
+    "host": "lesswrong.com",
+    "capturedAt": "2026-11-22T06:55:16.506Z"
+  },
+  "119": {
+    "status": "youtube",
+    "file": "119.webp",
+    "host": "youtu.be",
+    "capturedAt": "2026-11-22T06:55:16.610Z"
+  },
+  "121": {
+    "status": "ok",
+    "file": "121.webp",
+    "host": "indianexpress.com",
+    "capturedAt": "2026-11-22T06:55:16.982Z"
+  },
+  "122": {
+    "status": "ok",
+    "file": "122.webp",
+    "host": "mihaileric.com",
+    "capturedAt": "2026-11-22T06:55:12.474Z"
+  },
+  "123": {
+    "status": "youtube",
+    "file": "123.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:55:12.243Z"
+  },
+  "124": {
+    "status": "ok",
+    "file": "124.webp",
+    "host": "alexzhang13.github.io",
+    "capturedAt": "2026-11-22T06:55:12.232Z"
+  },
+  "125": {
+    "status": "fallback",
+    "file": null,
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T11:54:40.510Z",
+    "reason": "youtube thumbnail missing | cover: no og:image"
+  },
+  "126": {
+    "status": "youtube",
+    "file": "126.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:55:11.631Z"
+  },
+  "127": {
+    "status": "youtube",
+    "file": "127.webp",
+    "host": "youtu.be",
+    "capturedAt": "2026-11-22T06:55:11.601Z"
+  },
+  "128": {
+    "status": "ok",
+    "file": "128.webp",
+    "host": "danluu.com",
+    "capturedAt": "2026-11-22T06:55:08.282Z"
+  },
+  "129": {
+    "status": "ok",
+    "file": "129.webp",
+    "host": "paulgraham.com",
+    "capturedAt": "2026-11-22T06:55:07.834Z"
+  },
+  "130": {
+    "status": "cover",
+    "file": "130.webp",
+    "host": "stratechery.com",
+    "capturedAt": "2026-11-22T08:17:21.021Z",
+    "method": "cover"
+  },
+  "131": {
+    "status": "youtube",
+    "file": "131.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:55:00.085Z"
+  },
+  "132": {
+    "status": "ok",
+    "file": "132.webp",
+    "host": "substack.com",
+    "capturedAt": "2026-11-22T06:55:00.318Z"
+  },
+  "133": {
+    "status": "cover",
+    "file": "133.webp",
+    "host": "economist.com",
+    "capturedAt": "2026-11-22T08:17:15.808Z",
+    "method": "cover"
+  },
+  "134": {
+    "status": "youtube",
+    "file": "134.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:54:59.844Z"
+  },
+  "135": {
+    "status": "ok",
+    "file": "135.webp",
+    "host": "slate.com",
+    "capturedAt": "2026-11-22T06:54:56.043Z"
+  },
+  "136": {
+    "status": "youtube",
+    "file": "136.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:54:55.572Z"
+  },
+  "137": {
+    "status": "ok",
+    "file": "137.webp",
+    "host": "indianexpress.com",
+    "capturedAt": "2026-11-22T06:54:49.636Z"
+  },
+  "138": {
+    "status": "ok",
+    "file": "138.webp",
+    "host": "docs.trent-tata.com",
+    "capturedAt": "2026-11-22T08:34:06.418Z",
+    "method": "pdf"
+  },
+  "139": {
+    "status": "ok",
+    "file": "139.webp",
+    "host": "blog.stephsmith.io",
+    "capturedAt": "2026-11-22T06:54:48.573Z"
+  },
+  "140": {
+    "status": "ok",
+    "file": "140.webp",
+    "host": "open.substack.com",
+    "capturedAt": "2026-11-22T06:54:48.467Z"
+  },
+  "141": {
+    "status": "ok",
+    "file": "141.webp",
+    "host": "sive.rs",
+    "capturedAt": "2026-11-22T06:54:42.993Z"
+  },
+  "142": {
+    "status": "ok",
+    "file": "142.webp",
+    "host": "open.substack.com",
+    "capturedAt": "2026-11-22T06:54:42.962Z"
+  },
+  "143": {
+    "status": "ok",
+    "file": "143.webp",
+    "host": "timdavis.com",
+    "capturedAt": "2026-11-22T06:54:42.476Z"
+  },
+  "144": {
+    "status": "youtube",
+    "file": "144.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:54:42.240Z"
+  },
+  "145": {
+    "status": "youtube",
+    "file": "145.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:54:41.875Z"
+  },
+  "146": {
+    "status": "youtube",
+    "file": "146.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:54:41.640Z"
+  },
+  "147": {
+    "status": "ok",
+    "file": "147.webp",
+    "host": "anjalishriva.com",
+    "capturedAt": "2026-11-22T06:54:39.033Z"
+  },
+  "148": {
+    "status": "fallback",
+    "file": null,
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T11:54:36.789Z",
+    "reason": "youtube thumbnail missing | cover: no og:image"
+  },
+  "149": {
+    "status": "ok",
+    "file": "149.webp",
+    "host": "vladfeinberg.com",
+    "capturedAt": "2026-11-22T06:54:38.636Z"
+  },
+  "151": {
+    "status": "ok",
+    "file": "151.webp",
+    "host": "henrikkarlsson.xyz",
+    "capturedAt": "2026-11-22T06:54:31.982Z"
+  },
+  "152": {
+    "status": "ok",
+    "file": "152.webp",
+    "host": "ribbonfarm.com",
+    "capturedAt": "2026-11-22T06:54:32.577Z"
+  },
+  "153": {
+    "status": "ok",
+    "file": "153.webp",
+    "host": "sarvam.ai",
+    "capturedAt": "2026-11-22T06:54:36.131Z"
+  },
+  "154": {
+    "status": "cover",
+    "file": "154.webp",
+    "host": "x.com",
+    "capturedAt": "2026-11-22T12:05:05.784Z",
+    "method": "xarticle"
+  },
+  "155": {
+    "status": "cover",
+    "file": "155.webp",
+    "host": "x.com",
+    "capturedAt": "2026-11-22T12:05:05.793Z",
+    "method": "xarticle"
+  },
+  "156": {
+    "status": "ok",
+    "file": "156.webp",
+    "host": "every.to",
+    "capturedAt": "2026-11-22T06:54:27.321Z"
+  },
+  "157": {
+    "status": "cover",
+    "file": "157.webp",
+    "host": "ft.com",
+    "capturedAt": "2026-11-22T08:39:49.788Z",
+    "method": "cover"
+  },
+  "158": {
+    "status": "cover",
+    "file": "158.webp",
+    "host": "science.org",
+    "capturedAt": "2026-11-22T11:54:36.196Z",
+    "method": "cover"
+  },
+  "159": {
+    "status": "ok",
+    "file": "159.webp",
+    "host": "freyaindia.co.uk",
+    "capturedAt": "2026-11-22T06:54:24.552Z"
+  },
+  "160": {
+    "status": "cover",
+    "file": "160.webp",
+    "host": "x.com",
+    "capturedAt": "2026-11-22T12:05:05.776Z",
+    "method": "xarticle"
+  },
+  "161": {
+    "status": "ok",
+    "file": "161.webp",
+    "host": "outlierspath.com",
+    "capturedAt": "2026-11-22T06:54:27.632Z"
+  },
+  "162": {
+    "status": "youtube",
+    "file": "162.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:54:26.455Z"
+  },
+  "163": {
+    "status": "cover",
+    "file": "163.webp",
+    "host": "om.co",
+    "capturedAt": "2026-11-22T08:16:53.245Z",
+    "method": "cover"
+  },
+  "164": {
+    "status": "youtube",
+    "file": "164.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:54:26.094Z"
+  },
+  "165": {
+    "status": "ok",
+    "file": "165.webp",
+    "host": "shahadshares.substack.com",
+    "capturedAt": "2026-11-22T06:54:21.288Z"
+  },
+  "166": {
+    "status": "cover",
+    "file": "166.webp",
+    "host": "x.com",
+    "capturedAt": "2026-11-22T12:05:04.312Z",
+    "method": "xarticle"
+  },
+  "167": {
+    "status": "youtube",
+    "file": "167.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:54:20.049Z"
+  },
+  "168": {
+    "status": "ok",
+    "file": "168.webp",
+    "host": "claude.com",
+    "capturedAt": "2026-11-22T06:54:21.042Z"
+  },
+  "169": {
+    "status": "ok",
+    "file": "169.webp",
+    "host": "read.isabelunraveled.com",
+    "capturedAt": "2026-11-22T06:54:18.301Z"
+  },
+  "170": {
+    "status": "youtube",
+    "file": "170.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:54:12.538Z"
+  },
+  "171": {
+    "status": "ok",
+    "file": "171.webp",
+    "host": "oneusefulthing.org",
+    "capturedAt": "2026-11-22T06:54:11.435Z"
+  },
+  "172": {
+    "status": "ok",
+    "file": "172.webp",
+    "host": "ethansmith2000.substack.com",
+    "capturedAt": "2026-11-22T06:54:14.585Z"
+  },
+  "173": {
+    "status": "ok",
+    "file": "173.webp",
+    "host": "davidoks.blog",
+    "capturedAt": "2026-11-22T06:54:12.744Z"
+  },
+  "174": {
+    "status": "cover",
+    "file": "174.webp",
+    "host": "x.com",
+    "capturedAt": "2026-11-22T12:05:04.300Z",
+    "method": "xarticle"
+  },
+  "175": {
+    "status": "youtube",
+    "file": "175.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:54:10.873Z"
+  },
+  "176": {
+    "status": "youtube",
+    "file": "176.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:54:10.682Z"
+  },
+  "177": {
+    "status": "youtube",
+    "file": "177.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:54:10.276Z"
+  },
+  "178": {
+    "status": "ok",
+    "file": "178.webp",
+    "host": "psyche.co",
+    "capturedAt": "2026-11-22T06:54:09.401Z"
+  },
+  "179": {
+    "status": "ok",
+    "file": "179.webp",
+    "host": "eurydicelives.substack.com",
+    "capturedAt": "2026-11-22T06:54:05.453Z"
+  },
+  "180": {
+    "status": "youtube",
+    "file": "180.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:54:05.316Z"
+  },
+  "181": {
+    "status": "youtube",
+    "file": "181.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:54:05.104Z"
+  },
+  "182": {
+    "status": "ok",
+    "file": "182.webp",
+    "host": "usv.com",
+    "capturedAt": "2026-11-22T06:54:04.645Z"
+  },
+  "183": {
+    "status": "youtube",
+    "file": "183.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:54:04.426Z"
+  },
+  "184": {
+    "status": "ok",
+    "file": "184.webp",
+    "host": "open.spotify.com",
+    "capturedAt": "2026-11-22T06:54:04.578Z"
+  },
+  "185": {
+    "status": "youtube",
+    "file": "185.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:54:04.157Z"
+  },
+  "186": {
+    "status": "ok",
+    "file": "186.webp",
+    "host": "alisawuffles.github.io",
+    "capturedAt": "2026-11-22T06:54:01.193Z"
+  },
+  "187": {
+    "status": "youtube",
+    "file": "187.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:54:00.958Z"
+  },
+  "188": {
+    "status": "ok",
+    "file": "188.webp",
+    "host": "aeon.co",
+    "capturedAt": "2026-11-22T06:54:01.064Z"
+  },
+  "189": {
+    "status": "youtube",
+    "file": "189.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:54:00.443Z"
+  },
+  "190": {
+    "status": "youtube",
+    "file": "190.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:53:59.727Z"
+  },
+  "191": {
+    "status": "ok",
+    "file": "191.webp",
+    "host": "open.substack.com",
+    "capturedAt": "2026-11-22T06:53:50.517Z"
+  },
+  "192": {
+    "status": "ok",
+    "file": "192.webp",
+    "host": "ft.com",
+    "capturedAt": "2026-11-22T12:05:04.264Z",
+    "reason": "override",
+    "src": "91979a98acbcbc8b"
+  },
+  "193": {
+    "status": "ok",
+    "file": "193.webp",
+    "host": "thecuttingfloor.substack.com",
+    "capturedAt": "2026-11-22T06:53:52.921Z"
+  },
+  "194": {
+    "status": "cover",
+    "file": "194.webp",
+    "host": "x.com",
+    "capturedAt": "2026-11-22T12:05:04.123Z",
+    "method": "xarticle"
+  },
+  "195": {
+    "status": "youtube",
+    "file": "195.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:53:49.844Z"
+  },
+  "196": {
+    "status": "ok",
+    "file": "196.webp",
+    "host": "usefulfictions.substack.com",
+    "capturedAt": "2026-11-22T06:53:54.272Z"
+  },
+  "197": {
+    "status": "ok",
+    "file": "197.webp",
+    "host": "drive.google.com",
+    "capturedAt": "2026-11-22T08:32:33.018Z",
+    "method": "drive"
+  },
+  "198": {
+    "status": "ok",
+    "file": "198.webp",
+    "host": "meaningfulmoney.life",
+    "capturedAt": "2026-11-22T06:53:47.839Z"
+  },
+  "199": {
+    "status": "ok",
+    "file": "199.webp",
+    "host": "wsj.com",
+    "capturedAt": "2026-11-22T08:16:43.565Z",
+    "method": "chrome"
+  },
+  "200": {
+    "status": "youtube",
+    "file": "200.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:53:46.550Z"
+  },
+  "201": {
+    "status": "youtube",
+    "file": "201.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:53:46.071Z"
+  },
+  "202": {
+    "status": "ok",
+    "file": "202.webp",
+    "host": "thinkingmachines.ai",
+    "capturedAt": "2026-11-22T06:53:43.068Z"
+  },
+  "203": {
+    "status": "ok",
+    "file": "203.webp",
+    "host": "peoplesdemocracy.in",
+    "capturedAt": "2026-11-22T06:53:46.258Z"
+  },
+  "204": {
+    "status": "youtube",
+    "file": "204.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:53:42.900Z"
+  },
+  "205": {
+    "status": "ok",
+    "file": "205.webp",
+    "host": "hypersoren.xyz",
+    "capturedAt": "2026-11-22T06:53:43.171Z"
+  },
+  "206": {
+    "status": "youtube",
+    "file": "206.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:53:42.570Z"
+  },
+  "207": {
+    "status": "cover",
+    "file": "207.webp",
+    "host": "x.com",
+    "capturedAt": "2026-11-22T12:05:03.949Z",
+    "method": "xarticle"
+  },
+  "208": {
+    "status": "cover",
+    "file": "208.webp",
+    "host": "x.com",
+    "capturedAt": "2026-11-22T12:05:03.502Z",
+    "method": "xarticle"
+  },
+  "209": {
+    "status": "ok",
+    "file": "209.webp",
+    "host": "coval.ai",
+    "capturedAt": "2026-11-22T06:53:40.860Z"
+  },
+  "210": {
+    "status": "youtube",
+    "file": "210.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:53:39.960Z"
+  },
+  "211": {
+    "status": "youtube",
+    "file": "211.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:53:37.769Z"
+  },
+  "212": {
+    "status": "cover",
+    "file": "212.webp",
+    "host": "forbes.com",
+    "capturedAt": "2026-11-22T08:16:31.519Z",
+    "method": "cover"
+  },
+  "213": {
+    "status": "youtube",
+    "file": "213.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:53:37.640Z"
+  },
+  "214": {
+    "status": "ok",
+    "file": "214.webp",
+    "host": "thenation.com",
+    "capturedAt": "2026-11-22T08:38:34.960Z",
+    "method": "chrome"
+  },
+  "215": {
+    "status": "youtube",
+    "file": "215.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:53:36.991Z"
+  },
+  "216": {
+    "status": "ok",
+    "file": "216.webp",
+    "host": "thewire.in",
+    "capturedAt": "2026-11-22T06:53:36.185Z"
+  },
+  "217": {
+    "status": "cover",
+    "file": "217.webp",
+    "host": "elsewhere.news",
+    "capturedAt": "2026-11-22T08:16:29.894Z",
+    "method": "cover"
+  },
+  "218": {
+    "status": "youtube",
+    "file": "218.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:53:34.404Z"
+  },
+  "219": {
+    "status": "youtube",
+    "file": "219.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:53:34.571Z"
+  },
+  "220": {
+    "status": "youtube",
+    "file": "220.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:53:33.388Z"
+  },
+  "221": {
+    "status": "cover",
+    "file": "221.webp",
+    "host": "publicpolicy.substack.com",
+    "capturedAt": "2026-11-22T08:16:29.824Z",
+    "method": "cover"
+  },
+  "222": {
+    "status": "ok",
+    "file": "222.webp",
+    "host": "wsj.com",
+    "capturedAt": "2026-11-22T08:16:28.668Z",
+    "method": "chrome"
+  },
+  "223": {
+    "status": "youtube",
+    "file": "223.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:53:32.945Z"
+  },
+  "224": {
+    "status": "youtube",
+    "file": "224.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:53:32.756Z"
+  },
+  "225": {
+    "status": "youtube",
+    "file": "225.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:53:32.370Z"
+  },
+  "226": {
+    "status": "youtube",
+    "file": "226.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:53:29.065Z"
+  },
+  "227": {
+    "status": "ok",
+    "file": "227.webp",
+    "host": "open.substack.com",
+    "capturedAt": "2026-11-22T06:53:29.295Z"
+  },
+  "228": {
+    "status": "youtube",
+    "file": "228.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:53:28.632Z"
+  },
+  "229": {
+    "status": "ok",
+    "file": "229.webp",
+    "host": "dataforindia.com",
+    "capturedAt": "2026-11-22T06:53:26.240Z"
+  },
+  "230": {
+    "status": "ok",
+    "file": "230.webp",
+    "host": "scottsumner.substack.com",
+    "capturedAt": "2026-11-22T06:53:26.660Z"
+  },
+  "231": {
+    "status": "ok",
+    "file": "231.webp",
+    "host": "blog.cloudflare.com",
+    "capturedAt": "2026-11-22T06:53:23.745Z"
+  },
+  "233": {
+    "status": "ok",
+    "file": "233.webp",
+    "host": "cursor.com",
+    "capturedAt": "2026-11-22T06:53:23.528Z"
+  },
+  "234": {
+    "status": "cover",
+    "file": "234.webp",
+    "host": "x.com",
+    "capturedAt": "2026-11-22T12:05:03.247Z",
+    "method": "xarticle"
+  },
+  "235": {
+    "status": "ok",
+    "file": "235.webp",
+    "host": "yoonholee.com",
+    "capturedAt": "2026-11-22T06:53:22.667Z"
+  },
+  "236": {
+    "status": "ok",
+    "file": "236.webp",
+    "host": "x.com",
+    "capturedAt": "2026-11-22T08:37:06.356Z",
+    "method": "xembed"
+  },
+  "237": {
+    "status": "ok",
+    "file": "237.webp",
+    "host": "brentfitzgerald.com",
+    "capturedAt": "2026-11-22T06:53:20.091Z"
+  },
+  "238": {
+    "status": "cover",
+    "file": "238.webp",
+    "host": "economist.com",
+    "capturedAt": "2026-11-22T08:27:55.695Z",
+    "method": "cover"
+  },
+  "239": {
+    "status": "cover",
+    "file": "239.webp",
+    "host": "economist.com",
+    "capturedAt": "2026-11-22T08:30:10.169Z",
+    "method": "cover"
+  },
+  "240": {
+    "status": "ok",
+    "file": "240.webp",
+    "host": "dylan.blog",
+    "capturedAt": "2026-11-22T06:53:20.081Z"
+  },
+  "241": {
+    "status": "youtube",
+    "file": "241.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:53:19.897Z"
+  },
+  "242": {
+    "status": "cover",
+    "file": "242.webp",
+    "host": "x.com",
+    "capturedAt": "2026-11-22T12:05:02.116Z",
+    "method": "xarticle"
+  },
+  "243": {
+    "status": "cover",
+    "file": "243.webp",
+    "host": "x.com",
+    "capturedAt": "2026-11-22T12:05:01.927Z",
+    "method": "xarticle"
+  },
+  "244": {
+    "status": "cover",
+    "file": "244.webp",
+    "host": "x.com",
+    "capturedAt": "2026-11-22T12:05:02.105Z",
+    "method": "xarticle"
+  },
+  "245": {
+    "status": "youtube",
+    "file": "245.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:53:18.946Z"
+  },
+  "246": {
+    "status": "youtube",
+    "file": "246.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:53:18.833Z"
+  },
+  "247": {
+    "status": "cover",
+    "file": "247.webp",
+    "host": "economist.com",
+    "capturedAt": "2026-11-22T08:30:06.708Z",
+    "method": "cover"
+  },
+  "248": {
+    "status": "youtube",
+    "file": "248.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:53:15.945Z"
+  },
+  "249": {
+    "status": "youtube",
+    "file": "249.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:53:15.807Z"
+  },
+  "250": {
+    "status": "youtube",
+    "file": "250.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:53:15.476Z"
+  },
+  "251": {
+    "status": "youtube",
+    "file": "251.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:53:15.618Z"
+  },
+  "252": {
+    "status": "youtube",
+    "file": "252.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:53:12.933Z"
+  },
+  "253": {
+    "status": "ok",
+    "file": "253.webp",
+    "host": "osojoyx.substack.com",
+    "capturedAt": "2026-11-22T06:53:14.042Z"
+  },
+  "254": {
+    "status": "ok",
+    "file": "254.webp",
+    "host": "shinjaniagno3.substack.com",
+    "capturedAt": "2026-11-22T06:53:13.216Z"
+  },
+  "255": {
+    "status": "youtube",
+    "file": "255.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:53:12.711Z"
+  },
+  "256": {
+    "status": "youtube",
+    "file": "256.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:53:12.246Z"
+  },
+  "257": {
+    "status": "youtube",
+    "file": "257.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:53:09.955Z"
+  },
+  "258": {
+    "status": "cover",
+    "file": "258.webp",
+    "host": "economist.com",
+    "capturedAt": "2026-11-22T08:29:54.575Z",
+    "method": "cover"
+  },
+  "259": {
+    "status": "cover",
+    "file": "259.webp",
+    "host": "asteriskmag.com",
+    "capturedAt": "2026-11-22T11:55:43.044Z",
+    "method": "cover"
+  },
+  "260": {
+    "status": "youtube",
+    "file": "260.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:53:09.770Z"
+  },
+  "261": {
+    "status": "fallback",
+    "file": null,
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T11:54:32.493Z",
+    "reason": "youtube thumbnail missing | cover: no og:image"
+  },
+  "262": {
+    "status": "youtube",
+    "file": "262.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:53:09.458Z"
+  },
+  "263": {
+    "status": "youtube",
+    "file": "263.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:53:09.258Z"
+  },
+  "264": {
+    "status": "ok",
+    "file": "264.webp",
+    "host": "politicalpolicy.substack.com",
+    "capturedAt": "2026-11-22T06:53:09.259Z"
+  },
+  "265": {
+    "status": "cover",
+    "file": "265.webp",
+    "host": "x.com",
+    "capturedAt": "2026-11-22T12:05:01.847Z",
+    "method": "xarticle"
+  },
+  "266": {
+    "status": "ok",
+    "file": "266.webp",
+    "host": "x.com",
+    "capturedAt": "2026-11-22T08:37:03.555Z",
+    "method": "xembed"
+  },
+  "267": {
+    "status": "youtube",
+    "file": "267.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:53:08.698Z"
+  },
+  "268": {
+    "status": "cover",
+    "file": "268.webp",
+    "host": "economist.com",
+    "capturedAt": "2026-11-22T08:29:50.484Z",
+    "method": "cover"
+  },
+  "269": {
+    "status": "ok",
+    "file": "269.webp",
+    "host": "colossus.com",
+    "capturedAt": "2026-11-22T06:53:02.932Z"
+  },
+  "270": {
+    "status": "ok",
+    "file": "270.webp",
+    "host": "colossus.com",
+    "capturedAt": "2026-11-22T06:53:03.102Z"
+  },
+  "271": {
+    "status": "ok",
+    "file": "271.webp",
+    "host": "searchengine.show",
+    "capturedAt": "2026-11-22T06:53:07.286Z"
+  },
+  "272": {
+    "status": "youtube",
+    "file": "272.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:53:06.985Z"
+  },
+  "273": {
+    "status": "youtube",
+    "file": "273.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:53:02.744Z"
+  },
+  "274": {
+    "status": "ok",
+    "file": "274.webp",
+    "host": "openai.com",
+    "capturedAt": "2026-11-22T06:53:00.933Z"
+  },
+  "275": {
+    "status": "cover",
+    "file": "275.webp",
+    "host": "x.com",
+    "capturedAt": "2026-11-22T12:05:00.777Z",
+    "method": "xarticle"
+  },
+  "276": {
+    "status": "cover",
+    "file": "276.webp",
+    "host": "economist.com",
+    "capturedAt": "2026-11-22T08:16:14.992Z",
+    "method": "cover"
+  },
+  "277": {
+    "status": "youtube",
+    "file": "277.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:53:00.729Z"
+  },
+  "278": {
+    "status": "youtube",
+    "file": "278.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:53:00.218Z"
+  },
+  "279": {
+    "status": "ok",
+    "file": "279.webp",
+    "host": "monadnock.net",
+    "capturedAt": "2026-11-22T06:52:59.878Z"
+  },
+  "280": {
+    "status": "youtube",
+    "file": "280.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:52:59.652Z"
+  },
+  "281": {
+    "status": "youtube",
+    "file": "281.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:52:59.223Z"
+  },
+  "282": {
+    "status": "ok",
+    "file": "282.webp",
+    "host": "henrikkarlsson.xyz",
+    "capturedAt": "2026-11-22T06:52:59.525Z"
+  },
+  "283": {
+    "status": "cover",
+    "file": "283.webp",
+    "host": "economist.com",
+    "capturedAt": "2026-11-22T08:16:10.921Z",
+    "method": "cover"
+  },
+  "284": {
+    "status": "youtube",
+    "file": "284.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:52:57.908Z"
+  },
+  "285": {
+    "status": "cover",
+    "file": "285.webp",
+    "host": "economist.com",
+    "capturedAt": "2026-11-22T08:29:38.828Z",
+    "method": "cover"
+  },
+  "286": {
+    "status": "youtube",
+    "file": "286.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:52:56.903Z"
+  },
+  "287": {
+    "status": "cover",
+    "file": "287.webp",
+    "host": "x.com",
+    "capturedAt": "2026-11-22T12:05:00.732Z",
+    "method": "xarticle"
+  },
+  "288": {
+    "status": "youtube",
+    "file": "288.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:52:56.378Z"
+  },
+  "289": {
+    "status": "ok",
+    "file": "289.webp",
+    "host": "worksinprogress.co",
+    "capturedAt": "2026-11-22T06:52:54.693Z"
+  },
+  "290": {
+    "status": "cover",
+    "file": "290.webp",
+    "host": "nytimes.com",
+    "capturedAt": "2026-11-22T08:25:44.854Z",
+    "method": "cover"
+  },
+  "291": {
+    "status": "ok",
+    "file": "291.webp",
+    "host": "oneusefulthing.org",
+    "capturedAt": "2026-11-22T06:52:53.159Z"
+  },
+  "292": {
+    "status": "ok",
+    "file": "292.webp",
+    "host": "stephenskolnick.substack.com",
+    "capturedAt": "2026-11-22T06:52:51.220Z"
+  },
+  "293": {
+    "status": "ok",
+    "file": "293.webp",
+    "host": "a16z.news",
+    "capturedAt": "2026-11-22T06:52:49.300Z"
+  },
+  "294": {
+    "status": "cover",
+    "file": "294.webp",
+    "host": "x.com",
+    "capturedAt": "2026-11-22T12:05:00.732Z",
+    "method": "xarticle"
+  },
+  "295": {
+    "status": "youtube",
+    "file": "295.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:52:46.559Z"
+  },
+  "296": {
+    "status": "cover",
+    "file": "296.webp",
+    "host": "economist.com",
+    "capturedAt": "2026-11-22T08:29:31.044Z",
+    "method": "cover"
+  },
+  "297": {
+    "status": "youtube",
+    "file": "297.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:52:45.068Z"
+  },
+  "298": {
+    "status": "cover",
+    "file": "298.webp",
+    "host": "economist.com",
+    "capturedAt": "2026-11-22T08:29:33.656Z",
+    "method": "cover"
+  },
+  "299": {
+    "status": "ok",
+    "file": "299.webp",
+    "host": "bradstulberg.org",
+    "capturedAt": "2026-11-22T06:52:45.692Z"
+  },
+  "300": {
+    "status": "cover",
+    "file": "300.webp",
+    "host": "x.com",
+    "capturedAt": "2026-11-22T12:05:00.731Z",
+    "method": "xarticle"
+  },
+  "301": {
+    "status": "ok",
+    "file": "301.webp",
+    "host": "economist.com",
+    "capturedAt": "2026-11-22T08:25:39.157Z",
+    "method": "wayback"
+  },
+  "302": {
+    "status": "cover",
+    "file": "302.webp",
+    "host": "economist.com",
+    "capturedAt": "2026-11-22T08:29:31.043Z",
+    "method": "cover"
+  },
+  "303": {
+    "status": "youtube",
+    "file": "303.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:52:43.391Z"
+  },
+  "304": {
+    "status": "ok",
+    "file": "304.webp",
+    "host": "karrisaarinen.com",
+    "capturedAt": "2026-11-22T06:52:44.385Z"
+  },
+  "305": {
+    "status": "ok",
+    "file": "305.webp",
+    "host": "persuasion.community",
+    "capturedAt": "2026-11-22T06:52:45.409Z"
+  },
+  "306": {
+    "status": "youtube",
+    "file": "306.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:52:43.200Z"
+  },
+  "307": {
+    "status": "youtube",
+    "file": "307.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:52:42.755Z"
+  },
+  "308": {
+    "status": "ok",
+    "file": "308.webp",
+    "host": "deepgram.com",
+    "capturedAt": "2026-11-22T06:52:38.285Z"
+  },
+  "309": {
+    "status": "youtube",
+    "file": "309.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:52:38.049Z"
+  },
+  "310": {
+    "status": "youtube",
+    "file": "310.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:52:37.776Z"
+  },
+  "311": {
+    "status": "youtube",
+    "file": "311.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:52:37.666Z"
+  },
+  "312": {
+    "status": "youtube",
+    "file": "312.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:52:35.938Z"
+  },
+  "313": {
+    "status": "ok",
+    "file": "313.webp",
+    "host": "astralcodexten.com",
+    "capturedAt": "2026-11-22T06:52:37.899Z"
+  },
+  "314": {
+    "status": "ok",
+    "file": "314.webp",
+    "host": "ft.com",
+    "capturedAt": "2026-11-22T12:05:00.730Z",
+    "reason": "override",
+    "src": "aad75b7e235d6594"
+  },
+  "315": {
+    "status": "ok",
+    "file": "315.webp",
+    "host": "felixrieseberg.com",
+    "capturedAt": "2026-11-22T06:52:32.430Z"
+  },
+  "316": {
+    "status": "youtube",
+    "file": "316.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:52:31.943Z"
+  },
+  "317": {
+    "status": "youtube",
+    "file": "317.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:52:32.125Z"
+  },
+  "318": {
+    "status": "youtube",
+    "file": "318.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:52:31.689Z"
+  },
+  "319": {
+    "status": "ok",
+    "file": "319.webp",
+    "host": "seangoedecke.com",
+    "capturedAt": "2026-11-22T06:52:31.414Z"
+  },
+  "320": {
+    "status": "ok",
+    "file": "320.webp",
+    "host": "workingtheorys.com",
+    "capturedAt": "2026-11-22T06:52:31.401Z"
+  },
+  "321": {
+    "status": "cover",
+    "file": "321.webp",
+    "host": "fs.blog",
+    "capturedAt": "2026-11-22T08:15:59.107Z",
+    "method": "cover"
+  },
+  "322": {
+    "status": "ok",
+    "file": "322.webp",
+    "host": "kk.org",
+    "capturedAt": "2026-11-22T06:52:30.898Z"
+  },
+  "323": {
+    "status": "youtube",
+    "file": "323.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:52:31.242Z"
+  },
+  "324": {
+    "status": "youtube",
+    "file": "324.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:52:30.899Z"
+  },
+  "325": {
+    "status": "youtube",
+    "file": "325.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:52:30.898Z"
+  },
+  "326": {
+    "status": "youtube",
+    "file": "326.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:52:30.896Z"
+  },
+  "327": {
+    "status": "cover",
+    "file": "327.webp",
+    "host": "economist.com",
+    "capturedAt": "2026-11-22T08:15:58.323Z",
+    "method": "cover"
+  },
+  "328": {
+    "status": "cover",
+    "file": "328.webp",
+    "host": "economist.com",
+    "capturedAt": "2026-11-22T08:15:52.713Z",
+    "method": "cover"
+  },
+  "329": {
+    "status": "ok",
+    "file": "329.webp",
+    "host": "x.com",
+    "capturedAt": "2026-11-22T08:36:57.564Z",
+    "method": "xembed"
+  },
+  "331": {
+    "status": "cover",
+    "file": "331.webp",
+    "host": "economist.com",
+    "capturedAt": "2026-11-22T08:15:48.032Z",
+    "method": "cover"
+  },
+  "332": {
+    "status": "ok",
+    "file": "332.webp",
+    "host": "x.com",
+    "capturedAt": "2026-11-22T08:36:57.563Z",
+    "method": "xembed"
+  },
+  "333": {
+    "status": "youtube",
+    "file": "333.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:52:14.439Z"
+  },
+  "334": {
+    "status": "youtube",
+    "file": "334.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-11-22T06:52:14.437Z"
+  },
+  "335": {
+    "status": "cover",
+    "file": "335.webp",
+    "host": "economist.com",
+    "capturedAt": "2026-11-22T08:15:52.224Z",
+    "method": "cover"
+  },
+  "336": {
+    "status": "ok",
+    "file": "336.webp",
+    "host": "harpers.org",
+    "capturedAt": "2026-11-22T06:52:16.878Z"
+  },
+  "337": {
+    "status": "ok",
+    "file": "337.webp",
+    "host": "ystrickler.medium.com",
+    "capturedAt": "2026-11-22T06:52:15.188Z"
+  },
+  "338": {
+    "status": "ok",
+    "file": "338.webp",
+    "host": "grahamduncan.blog",
+    "capturedAt": "2026-11-22T08:14:27.845Z",
+    "method": "full"
+  }
+}

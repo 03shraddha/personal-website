@@ -2660,6 +2660,32 @@ function initPhotoGallery() {
  * Content Calendar
  * Calendar-based content consumption tracker
  */
+// Remove tracking tags (utm_*, share ids, click ids) from a link. Keeps the rest,
+// such as a YouTube start time (t) or a page anchor.
+function cleanUrl(raw) {
+    if (!raw) return raw;
+    let u;
+    try { u = new URL(raw); } catch { return raw; }
+    const host = u.hostname.replace(/^www\./, '');
+    const isX = /^(x|twitter|mobile\.twitter)\.com$/.test(host);
+    const isShareSi = /(^|\.)(youtube\.com|youtu\.be|spotify\.com)$/.test(host);
+    const isYouTube = /(^|\.)(youtube\.com|youtu\.be)$/.test(host);
+    // Substack posts live at /p/<slug>, also on custom domains. r= is a referral code there.
+    const isSubstackPost = /(^|\.)substack\.com$/.test(host) || /^\/p\//.test(u.pathname);
+    for (const key of [...u.searchParams.keys()]) {
+        const k = key.toLowerCase();
+        if (k.startsWith('utm_') || k.startsWith('syn-') ||
+            ['fbclid', 'gclid', 'dclid', 'msclkid', 'mc_cid', 'mc_eid', 'igsh', 'igshid',
+             'ref_src', 'ref_url', '_hsenc', '_hsmi', 'mkt_tok', 'twclid',
+             'triedredirect', 'hide_intro_popup', 'rcm'].includes(k) ||
+            (isShareSi && k === 'si') || (isYouTube && k === 'pp') ||
+            (isSubstackPost && k === 'r') || (isX && (k === 's' || k === 't'))) {
+            u.searchParams.delete(key);
+        }
+    }
+    return u.toString().replace(/\?(#|$)/, '$1');
+}
+
 function initContentCalendar() {
     const calendarView = document.getElementById('content-calendar-view');
     const listView = document.getElementById('content-list-view');
@@ -2685,6 +2711,7 @@ function initContentCalendar() {
     }
 
     // State
+    const CALENDAR_START_YEAR = 2026; // first month shown is January of this year
     let currentDate = new Date();
     let currentYear = currentDate.getFullYear();
     let currentMonth = currentDate.getMonth();
@@ -2727,7 +2754,7 @@ function initContentCalendar() {
                 id: entry.id,
                 date: entry.date,
                 title: entry.title,
-                url: entry.url,
+                url: cleanUrl(entry.url),
                 source: entry.source,
                 category: entry.category,
                 thoughts: entry.thoughts,
@@ -2748,7 +2775,7 @@ function initContentCalendar() {
                 .insert([{
                     date: entry.date,
                     title: entry.title,
-                    url: entry.url,
+                    url: cleanUrl(entry.url),
                     source: entry.source,
                     category: entry.category,
                     thoughts: entry.thoughts
@@ -2828,6 +2855,15 @@ function initContentCalendar() {
 
     // Render calendar grid
     function renderCalendar() {
+        // The log starts in January 2026. Never show earlier months.
+        if (currentYear < CALENDAR_START_YEAR) {
+            currentYear = CALENDAR_START_YEAR;
+            currentMonth = 0;
+        }
+        const atStart = currentYear === CALENDAR_START_YEAR && currentMonth === 0;
+        prevBtn.disabled = atStart;
+        prevBtn.setAttribute('aria-disabled', String(atStart));
+
         calendarMonthEl.textContent = `${monthNames[currentMonth]} ${currentYear}`;
 
         const firstDay = new Date(currentYear, currentMonth, 1).getDay();
@@ -3034,6 +3070,7 @@ function initContentCalendar() {
 
     // Navigation
     prevBtn.addEventListener('click', () => {
+        if (currentYear === CALENDAR_START_YEAR && currentMonth === 0) return;
         currentMonth--;
         if (currentMonth < 0) {
             currentMonth = 11;
@@ -3334,7 +3371,7 @@ function initContentCalendar() {
                 .update({
                     date: entry.date,
                     title: entry.title,
-                    url: entry.url,
+                    url: cleanUrl(entry.url),
                     source: entry.source,
                     category: entry.category,
                     thoughts: entry.thoughts

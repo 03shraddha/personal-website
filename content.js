@@ -335,6 +335,7 @@ const CONTENT = {
           url: "https://substack.com/@lillythecommonplacecircle/note/c-357591987", linkLabel: "see the original note" },
         { text: "I don\u2019t think becoming the best always means becoming better than someone else. Sometimes it means developing your abilities into something so distinctly your own that there is no useful comparison.", by: "Karri Saarinen, room for ambition",
           url: "https://karrisaarinen.com/posts/room-for-ambition/", linkLabel: "read the post" },
+        { text: "In life, the challenge is not so much to figure out how best to play the game; the challenge is to figure out what game you’re playing.", by: "Kwame Anthony Appiah" },
     ],
 
     // ==========================================

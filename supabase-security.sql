@@ -194,3 +194,33 @@ UNION ALL
 -- d) Buckets.
 SELECT 'bucket', name || CASE WHEN public THEN ' (public)' ELSE ' (private)' END FROM storage.buckets
 ORDER BY 1, 2;
+
+
+-- =====================================================
+-- PART 3: bucket "project-previews" (not used by the site code)
+-- Public read stays. Uploads, edits and deletes are admin only.
+-- =====================================================
+DO $$
+DECLARE p record;
+BEGIN
+  FOR p IN
+    SELECT policyname FROM pg_policies
+    WHERE schemaname = 'storage' AND tablename = 'objects'
+      AND (coalesce(qual, '') || coalesce(with_check, '')) LIKE '%project-previews%'
+  LOOP
+    EXECUTE format('DROP POLICY %I ON storage.objects', p.policyname);
+  END LOOP;
+END $$;
+
+CREATE POLICY "previews public read" ON storage.objects FOR SELECT TO anon, authenticated
+  USING (bucket_id = 'project-previews');
+CREATE POLICY "previews admin insert" ON storage.objects FOR INSERT TO authenticated
+  WITH CHECK (bucket_id = 'project-previews' AND public.is_admin());
+CREATE POLICY "previews admin update" ON storage.objects FOR UPDATE TO authenticated
+  USING (bucket_id = 'project-previews' AND public.is_admin());
+CREATE POLICY "previews admin delete" ON storage.objects FOR DELETE TO authenticated
+  USING (bucket_id = 'project-previews' AND public.is_admin());
+
+-- Check: expect 8 rules, 4 for photos and 4 for project-previews.
+SELECT policyname, cmd, roles, coalesce(qual, with_check) AS rule
+FROM pg_policies WHERE schemaname = 'storage' ORDER BY 1;

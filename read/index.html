@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <!-- Same rules as the main site, tightened for this page -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://ptoykobcidzgewmtiomp.supabase.co wss://ptoykobcidzgewmtiomp.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="theme-color" content="#ffffff">
+    <title>Everything I read in 2026</title>
+    <meta name="description" content="Every article, video and podcast Shraddha Kulkarni read or watched in 2026, as one long scroll of screenshots.">
+    <meta name="author" content="Shraddha Kulkarni">
+    <link rel="canonical" href="https://shraddha-kulkarni.com/read/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Everything I read in 2026">
+    <meta property="og:description" content="Every article, video and podcast I read or watched in 2026, in one scroll.">
+    <meta property="og:url" content="https://shraddha-kulkarni.com/read/">
+    <meta property="og:site_name" content="Shraddha Kulkarni">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Everything I read in 2026">
+    <meta name="twitter:description" content="Every article, video and podcast I read or watched in 2026, in one scroll.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="read.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK" crossorigin="anonymous"></script>
+</head>
+<body>
+    <header class="topbar" id="topbar">
+        <div class="topbar-row">
+            <h1 class="title">Everything I read in <span class="hl">2026</span></h1>
+            <span class="count" id="count" aria-live="polite"></span>
+        </div>
+    </header>
+
+    <div class="month-pill" id="monthPill" aria-hidden="true"></div>
+
+    <main class="layout">
+        <div class="status" id="status" role="status">Loading...</div>
+        <ol class="feed" id="feed"></ol>
+        <aside class="panel" id="panel" aria-label="Item in view" hidden>
+            <div class="panel-inner" id="panelInner">
+                <p class="panel-month" id="pMonth"></p>
+                <p class="panel-meta"><span id="pDate"></span> <span class="dot" aria-hidden="true">&middot;</span> <span id="pCat"></span></p>
+                <h2 class="panel-title" id="pTitle"></h2>
+                <p class="panel-host" id="pHost"></p>
+                <p class="panel-thoughts" id="pThoughts"></p>
+                <div class="panel-actions">
+                    <a class="btn btn-primary" id="pOpen" target="_blank" rel="noopener noreferrer" aria-label="Open the original in a new tab">Open</a>
+                    <button type="button" class="btn" id="pCopy" aria-label="Copy link to this item">Copy link</button>
+                </div>
+                <p class="panel-hint">Tip: press j and k to move between items.</p>
+            </div>
+        </aside>
+    </main>
+    <div class="sentinel" id="sentinel" aria-hidden="true"></div>
+
+    <footer class="footer">
+        Screenshots link to the original. Ask me to remove one. <a href="https://shraddha-kulkarni.com/">Back to shraddha-kulkarni.com</a>
+    </footer>
+
+    <script type="module" src="read.js"></script>
+</body>
+</html>

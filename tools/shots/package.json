@@ -1,0 +1,14 @@
+{
+  "name": "reading-shots",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Screenshot pipeline for the /read page",
+  "scripts": {
+    "shots": "node capture.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0",
+    "sharp": "^0.33.5"
+  }
+}
