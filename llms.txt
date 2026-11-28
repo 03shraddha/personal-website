@@ -1,16 +1,17 @@
 # Shraddha Kulkarni
 
-> Shraddha Kulkarni works at Sarvam AI in Bangalore, India. Sarvam is the foundational AI company of India. She looks after the speech-to-text APIs and the go-to-market for them. She works with some of the biggest brands in India.
+> Shraddha Kulkarni works at Sarvam in Bangalore, India. Sarvam is India's full-stack sovereign AI company. She is on the model APIs team. She helps the biggest companies in India build with Sarvam's speech-to-text (STT), text-to-speech (TTS), LLM and vision APIs.
 
 ## What she does
 
-- Helps teams build voice agents with LiveKit, Pipecat, and other open source frameworks.
-- Works to make voice agents sound natural.
-- Works with the model team. She shares what an ML pipeline for speech should look like and what feedback should go back into model training.
+- Gets Sarvam's APIs into customers' production systems: integration help, debugging, and architecting the pipeline with their engineers.
+- Passes customer feedback to the research team, so it shapes the roadmap.
+- Handles commercials and works with customers' procurement teams.
+- Helps teams build voice agents with LiveKit, Pipecat and other open source frameworks.
 
 ## Background
 
-Before Sarvam, she was a product manager at ZS Associates (2023 to 2026), building AI products for pharma. She trained as an electronics engineer at R.V. College of Engineering.
+Before Sarvam, she was at ZS Associates from September 2023 to May 2026. She started as a Decision Analytics Associate and later moved to the product team as an AI Associate Consultant, building agentic AI products for pharma. She trained as an electronics engineer at R.V. College of Engineering.
 
 ## Links
 

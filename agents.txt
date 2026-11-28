@@ -3,7 +3,7 @@
 
 Site: https://shraddha-kulkarni.com
 Owner: Shraddha Kulkarni
-Employer: Sarvam AI, the foundational AI company of India
+Employer: Sarvam, India's full-stack sovereign AI company (Bangalore)
 Summary: /llms.txt
 
 Capabilities: read

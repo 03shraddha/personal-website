@@ -47,7 +47,7 @@ const CONTENT = {
     // About section content (structured)
     aboutContent: {
         intro: ``,
-        mainText: `i’m on the GTM & Strategy team at <a href="https://www.sarvam.ai/" target="_blank" class="highlight peach">Sarvam</a>. i get to work with India’s biggest businesses to help them build all kinds of applications using our models and inference stack`,
+        mainText: `i’m on the model APIs team at <a href="https://www.sarvam.ai/" target="_blank" class="highlight peach">Sarvam</a>, India’s full-stack sovereign AI company. i help the biggest companies in India build with our STT, TTS, LLM and vision APIs, whatever it takes`,
         mainText2: `before Sarvam, i worked at <a href="https://www.zs.com/" target="_blank" class="highlight blue">ZS Associates</a>, a boutique, pharma-focused management consulting firm, where i helped build agentic AI products for some of the biggest pharma companies in the world`,
         debateText: `for 4 years in college, i was a debate nerd & spent my weekends competing in debate tournaments, winning <a href="https://drive.google.com/drive/folders/1eCzRW-W-MMtbEWGfZ1S08gK0i4EJnvmC" target="_blank" class="highlight lavender">50+ awards</a> at national & international levels`,
         learnAboutMe: {
@@ -91,11 +91,26 @@ const CONTENT = {
     // ==========================================
     experiences: [
         {
+            title: "GTM & Strategy, Model APIs",
+            highlight: "blue",
+            company: "Sarvam AI",
+            companyUrl: "https://www.sarvam.ai/",
+            date: "2026 - Present",
+            briefDescription: `I help the biggest companies in India build with our STT, TTS, LLM and vision APIs, whatever it takes.`,
+            expandedContent: `
+                <p>★ <strong>Getting to production:</strong><br>
+                Whatever it takes to get our APIs into their production systems. That means integration help, debugging, and architecting the pipeline with their engineers.</p>
+
+                <p>★ <strong>Closing the loop:</strong><br>
+                I pass what customers tell me to the research team, so it shapes the roadmap. I also run the less glamorous side: commercials and customers' procurement teams.</p>
+            `
+        },
+        {
             title: "AI Consulting & Analytics in Healthcare",
             highlight: "peach",
             company: "ZS Associates - Boutique Pharma Consulting Firm",
             companyUrl: "https://www.zs.com/",
-            date: "September 2023 - June 2026",
+            date: "September 2023 - May 2026",
             briefDescription: `Worked on an AI platform for Medical, Legal, & Regulatory (MLR) reviews & pharma content generation for large pharmaceutical companies. Responsible for product solutioning, managing deployments, LLM evals & improving the product based on client feedback.`,
             expandedContent: `
                 <h4>Project: Agentic AI Deployment for a Niche Pharma Use Case (2025 & 2026)</h4>

@@ -5809,3 +5809,73 @@ button, [role="button"], .tab, .category-pill {
     cursor: default;
     pointer-events: none;
 }
+
+/* ===================================
+   One retro link style for every "details" button
+   (work, projects, communities, about). Blue underlined
+   link, purple on hover, like an old web page.
+   =================================== */
+.experience-toggle,
+.community-toggle,
+.project-toggle,
+.beyond-work-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: none;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    min-height: 0;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 400;
+    color: #0000EE;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    cursor: pointer;
+    transition: color 0.15s ease;
+    margin-top: 16px;
+}
+.experience-toggle .toggle-arrow,
+.community-toggle .toggle-arrow,
+.project-toggle .toggle-arrow { text-decoration: none; }
+
+@media (hover: hover) and (pointer: fine) {
+    .experience-toggle:hover,
+    .community-toggle:hover,
+    .project-toggle:hover,
+    .beyond-work-toggle:hover {
+        color: #551A8B;
+        background: none;
+    }
+}
+.experience-toggle:focus-visible,
+.community-toggle:focus-visible,
+.project-toggle:focus-visible,
+.beyond-work-toggle:focus-visible {
+    outline: 1px dotted #000;
+    outline-offset: 2px;
+}
+
+/* Phones: same link look, with a taller tap area that keeps the text in place */
+@media (max-width: 768px) {
+    .experience-toggle,
+    .community-toggle,
+    .project-toggle,
+    .beyond-work-toggle {
+        min-height: 44px;
+        padding: 0;
+        border: none;
+        border-radius: 0;
+        background: none;
+        font-size: 0.9375rem;
+        margin-top: 4px;
+    }
+    .experience-toggle:hover,
+    .community-toggle:hover,
+    .project-toggle:hover {
+        background: none;
+    }
+}
