@@ -75,6 +75,9 @@ const CONTENT = {
     // Name in Kannada (for hover effect)
     nameKannada: "ಶ್ರದ್ಧಾ ಕುಲಕರ್ಣಿ",
 
+    // BUY ME A COFFEE link (the "buy me a coffee" section after guestbook)
+    coffeeUrl: "https://buymeacoffee.com/shraddhakulkarni",
+
     // ==========================================
     // SOCIAL LINKS (top-right icons)
     // ==========================================
@@ -293,19 +296,6 @@ const CONTENT = {
         { year: "2026", title: "how are railway exams different from the UPSC craze?", url: "https://shraddhaha.substack.com/p/how-are-railway-exams-different-from" },
         { year: "2026", title: "why democracy matters even when voters are wrong", url: "https://shraddhaha.substack.com/p/should-voting-and-elections-be-only" },
     ],
-
-    // ==========================================
-    // LABS - Personal experiments (static, not tracked)
-    // ==========================================
-    labs: {
-        intro: `inspired by anne-laure le cunff's tiny experiments`,
-        month: `nov 2026`,
-        items: [
-            "meditate for 30 days for 10 minutes",
-            "wake up before 8am, no matter what time i go to bed the night before",
-            "journal before i look at a screen"
-        ]
-    },
 
     // ==========================================
     // PHOTOS - Polaroid Gallery
