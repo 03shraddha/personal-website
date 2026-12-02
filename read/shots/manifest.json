@@ -436,8 +436,8 @@
     "status": "fallback",
     "file": null,
     "host": "archive.is",
-    "capturedAt": "2026-11-22T08:30:27.233Z",
-    "reason": "cover: no og:image"
+    "capturedAt": "2026-12-02T17:00:22.670Z",
+    "reason": "full: blocked page (captcha) | early: blocked page (captcha) | nojs: nojs hard timeout | chrome: blocked page (captcha) | wayback: blank image | cover: no og:image"
   },
   "82": {
     "status": "ok",
@@ -700,8 +700,8 @@
     "status": "fallback",
     "file": null,
     "host": "youtube.com",
-    "capturedAt": "2026-11-22T11:54:40.510Z",
-    "reason": "youtube thumbnail missing | cover: no og:image"
+    "capturedAt": "2026-12-02T17:00:01.895Z",
+    "reason": "youtube thumbnail missing | full: blocked page (private video) | early: blocked page (private video) | nojs: nojs hard timeout | chrome: blocked page (private video) | wayback: timeout | cover: no og:image"
   },
   "126": {
     "status": "youtube",
@@ -842,8 +842,8 @@
     "status": "fallback",
     "file": null,
     "host": "youtube.com",
-    "capturedAt": "2026-11-22T11:54:36.789Z",
-    "reason": "youtube thumbnail missing | cover: no og:image"
+    "capturedAt": "2026-12-02T16:59:56.993Z",
+    "reason": "youtube thumbnail missing | full: blocked page (private video) | early: blocked page (private video) | nojs: nojs hard timeout | chrome: blocked page (private video) | wayback: timeout | cover: no og:image"
   },
   "149": {
     "status": "ok",
@@ -1539,8 +1539,8 @@
     "status": "fallback",
     "file": null,
     "host": "youtube.com",
-    "capturedAt": "2026-11-22T11:54:32.493Z",
-    "reason": "youtube thumbnail missing | cover: no og:image"
+    "capturedAt": "2026-12-02T16:59:56.836Z",
+    "reason": "youtube thumbnail missing | full: blocked page (video unavailable) | early: blocked page (video unavailable) | nojs: nojs hard timeout | chrome: blocked page (video unavailable) | wayback: timeout | cover: no og:image"
   },
   "262": {
     "status": "youtube",
@@ -2022,5 +2022,87 @@
     "host": "grahamduncan.blog",
     "capturedAt": "2026-11-22T08:14:27.845Z",
     "method": "full"
+  },
+  "339": {
+    "status": "youtube",
+    "file": "339.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-12-02T16:59:56.833Z"
+  },
+  "340": {
+    "status": "youtube",
+    "file": "340.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-12-02T16:59:56.728Z"
+  },
+  "341": {
+    "status": "fallback",
+    "file": null,
+    "host": "",
+    "capturedAt": "2026-12-02T16:59:56.728Z",
+    "reason": "no url"
+  },
+  "342": {
+    "status": "ok",
+    "file": "342.webp",
+    "host": "meltingasphalt.com",
+    "capturedAt": "2026-12-02T16:59:56.661Z",
+    "method": "full"
+  },
+  "343": {
+    "status": "youtube",
+    "file": "343.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-12-02T16:59:56.652Z"
+  },
+  "344": {
+    "status": "youtube",
+    "file": "344.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-12-02T16:59:56.384Z"
+  },
+  "345": {
+    "status": "youtube",
+    "file": "345.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-12-02T16:59:56.470Z"
+  },
+  "346": {
+    "status": "youtube",
+    "file": "346.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-12-02T16:59:56.388Z"
+  },
+  "347": {
+    "status": "youtube",
+    "file": "347.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-12-02T16:59:56.319Z"
+  },
+  "348": {
+    "status": "youtube",
+    "file": "348.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-12-02T16:59:56.020Z"
+  },
+  "349": {
+    "status": "youtube",
+    "file": "349.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-12-02T16:59:56.019Z"
+  },
+  "350": {
+    "status": "ok",
+    "file": "350.webp",
+    "host": "economist.com",
+    "capturedAt": "2026-12-02T17:03:30.378Z",
+    "reason": "override",
+    "src": "63f9b9e0d921533e"
+  },
+  "351": {
+    "status": "youtube",
+    "file": "351.webp",
+    "host": "youtube.com",
+    "capturedAt": "2026-12-02T16:59:56.018Z"
   }
 }
