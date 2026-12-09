@@ -344,6 +344,8 @@ const CONTENT = {
         { text: "I don\u2019t think becoming the best always means becoming better than someone else. Sometimes it means developing your abilities into something so distinctly your own that there is no useful comparison.", by: "Karri Saarinen, room for ambition",
           url: "https://karrisaarinen.com/posts/room-for-ambition/", linkLabel: "read the post" },
         { text: "In life, the challenge is not so much to figure out how best to play the game; the challenge is to figure out what game you’re playing.", by: "Kwame Anthony Appiah" },
+        { text: "Acquire skills at a rate that intimidates people. Keep advancing. More methodical. Cleaner. Fundamentals. Abuse your natural talent. Iterate, over and over. Again. Inspire everyone on your team; demoralise those that oppose you — they should be worried. Their concern should grow.", by: "BONESAW (@BonesawMD)",
+          url: "https://x.com/BonesawMD/status/2128857041401679986", linkLabel: "see the original tweet" },
     ],
 
     // ==========================================
