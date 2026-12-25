@@ -82,7 +82,6 @@ document.addEventListener('DOMContentLoaded', () => {
         initScrollSpy();
         initRouting();      // SPA routing: scroll to section from URL path
         initCustomCursor(); // Custom cursor
-        initGlitterBrush(); // Click-and-drag glitter trail
         initPhotoGallery(); // Polaroid photo gallery
         initContentCalendar(); // Content consumption calendar
         initContentTypes(); // articles & videos / poetry / fav quotes
@@ -234,129 +233,6 @@ function initCustomCursor() {
         }
     });
 }
-
-/**
- * Glitter Brush - click and drag anywhere to leave a soft, single-colour
- * blush stroke behind the flower cursor, with a faint scatter of
- * twinkling gold dust on top. Purely in-memory (canvas), so it
- * disappears the moment the page reloads.
- */
-function initGlitterBrush() {
-    const baseCanvas = document.getElementById('glitter-base-canvas');
-    const sparkleCanvas = document.getElementById('glitter-canvas');
-    if (!baseCanvas || !sparkleCanvas) return;
-    const baseCtx = baseCanvas.getContext('2d');
-    const sparkleCtx = sparkleCanvas.getContext('2d');
-
-    // Soft pastel strokes - one colour is picked per drag gesture
-    const STROKE_COLORS = [
-        [231, 84, 128],   // flower pink
-        [255, 160, 110],  // peach
-        [110, 170, 255],  // blue
-        [180, 130, 255]   // lavender
-    ];
-    const SPARKLE_COLOR = [255, 214, 120]; // warm gold dust, kept consistent
-
-    const MAX_SPARKLES = 500;
-    let sparkles = [];
-    let drawing = false;
-    let strokeColor = STROKE_COLORS[0];
-    let lastX = null, lastY = null, lastTime = null;
-
-    function resizeCanvases() {
-        const dpr = window.devicePixelRatio || 1;
-        [baseCanvas, sparkleCanvas].forEach(c => {
-            c.width = window.innerWidth * dpr;
-            c.height = window.innerHeight * dpr;
-            c.style.width = window.innerWidth + 'px';
-            c.style.height = window.innerHeight + 'px';
-            c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
-        });
-    }
-    resizeCanvases();
-    window.addEventListener('resize', resizeCanvases);
-
-    function drawDab(x, y, radius, alpha) {
-        const [r, g, b] = strokeColor;
-        const grad = baseCtx.createRadialGradient(x, y, 0, x, y, radius);
-        grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${alpha})`);
-        grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
-        baseCtx.fillStyle = grad;
-        baseCtx.beginPath();
-        baseCtx.arc(x, y, radius, 0, Math.PI * 2);
-        baseCtx.fill();
-    }
-
-    function addSparkle(x, y) {
-        sparkles.push({
-            x, y,
-            size: 0.8 + Math.random() * 1,
-            phase: Math.random() * Math.PI * 2,
-            speed: 1.2 + Math.random() * 1.6
-        });
-        if (sparkles.length > MAX_SPARKLES) sparkles.shift();
-    }
-
-    function animateSparkles(t) {
-        const time = t / 1000;
-        const [r, g, b] = SPARKLE_COLOR;
-        sparkleCtx.clearRect(0, 0, sparkleCanvas.width, sparkleCanvas.height);
-        sparkles.forEach(p => {
-            const twinkle = 0.12 + 0.3 * Math.abs(Math.sin(time * p.speed + p.phase));
-            sparkleCtx.save();
-            sparkleCtx.globalAlpha = twinkle;
-            sparkleCtx.fillStyle = `rgb(${r}, ${g}, ${b})`;
-            sparkleCtx.shadowColor = `rgb(${r}, ${g}, ${b})`;
-            sparkleCtx.shadowBlur = p.size * 1.8;
-            sparkleCtx.beginPath();
-            sparkleCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-            sparkleCtx.fill();
-            sparkleCtx.restore();
-        });
-        requestAnimationFrame(animateSparkles);
-    }
-    requestAnimationFrame(animateSparkles);
-
-    function startDraw(x, y) {
-        drawing = true;
-        lastX = x; lastY = y; lastTime = performance.now();
-        strokeColor = STROKE_COLORS[Math.floor(Math.random() * STROKE_COLORS.length)];
-        drawDab(x, y, 9, 0.14);
-    }
-
-    function moveDraw(x, y) {
-        if (!drawing) return;
-        const now = performance.now();
-        const dt = Math.max(now - lastTime, 1);
-        const dist = Math.hypot(x - lastX, y - lastY);
-        const speed = dist / dt; // px per ms - faster drag, thinner stroke
-
-        const steps = Math.max(1, Math.floor(dist / 4));
-        const radius = Math.max(5, Math.min(12, 12 - speed * 20));
-
-        for (let i = 1; i <= steps; i++) {
-            const ix = lastX + (x - lastX) * (i / steps);
-            const iy = lastY + (y - lastY) * (i / steps);
-            drawDab(ix, iy, radius + (Math.random() - 0.5), 0.1 + Math.random() * 0.04);
-            if (Math.random() < 0.1) {
-                addSparkle(ix + (Math.random() - 0.5) * 6, iy + (Math.random() - 0.5) * 6);
-            }
-        }
-
-        lastX = x; lastY = y; lastTime = now;
-    }
-
-    function endDraw() {
-        drawing = false;
-        lastX = null; lastY = null; lastTime = null;
-    }
-
-    document.addEventListener('mousedown', (e) => startDraw(e.clientX, e.clientY));
-    document.addEventListener('mousemove', (e) => moveDraw(e.clientX, e.clientY));
-    document.addEventListener('mouseup', endDraw);
-    document.addEventListener('mouseleave', endDraw);
-}
-
 
 /**
  * Load all content from the CONTENT object in content.js
@@ -4621,3 +4497,4 @@ function renderWin95List(host, items, opts) {
         bk.focus();
     }
 }
+
