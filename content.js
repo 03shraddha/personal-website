@@ -48,7 +48,7 @@ const CONTENT = {
     aboutContent: {
         intro: ``,
         mainText: `i’m on the model APIs team at <a href="https://www.sarvam.ai/" target="_blank" class="highlight peach">Sarvam</a>, India’s full-stack sovereign AI company. i help the biggest companies in India build with our STT, TTS, LLM and vision APIs, whatever it takes`,
-        mainText2: `before Sarvam, i worked at <a href="https://www.zs.com/" target="_blank" class="highlight blue">ZS Associates</a>, a boutique, pharma-focused management consulting firm, where i helped build agentic AI products for some of the biggest pharma companies in the world`,
+        mainText2: `before Sarvam, i worked at <a href="https://www.zs.com/" target="_blank" class="highlight blue">ZS Associates</a>, a pharma-focused management consulting firm, where i helped build agentic AI products for some of the biggest pharma companies in the world`,
         debateText: `for 4 years in college, i was a debate nerd & spent my weekends competing in debate tournaments, winning <a href="https://drive.google.com/drive/folders/1eCzRW-W-MMtbEWGfZ1S08gK0i4EJnvmC" target="_blank" class="highlight lavender">50+ awards</a> at national & international levels`,
         learnAboutMe: {
             title: `the best way to learn about me is through the people i've worked with:`,
@@ -111,7 +111,7 @@ const CONTENT = {
         {
             title: "AI Consulting & Analytics in Healthcare",
             highlight: "peach",
-            company: "ZS Associates - Boutique Pharma Consulting Firm",
+            company: "ZS Associates - Pharma-Focused Management Consulting Firm",
             companyUrl: "https://www.zs.com/",
             date: "September 2023 - May 2026",
             briefDescription: `Worked on an AI platform for Medical, Legal, & Regulatory (MLR) reviews & pharma content generation for large pharmaceutical companies. Responsible for product solutioning, managing deployments, LLM evals & improving the product based on client feedback.`,
