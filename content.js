@@ -37,17 +37,17 @@ const CONTENT = {
     helloLearning: {
         title: `<strong>these days i’m learning:</strong>`,
         items: [
-            `how to be grateful`,
-            `how to AI`,
             `how to detach my self worth from my appearance`,
-            `how to keep the promises i make to myself`
+            `how to keep the promises i make to myself`,
+            `how to AI`,
+            `<span class="link-menu"><button type="button" class="link-menu__trigger highlight lavender" aria-expanded="false" aria-haspopup="true">how to host well</button><span class="link-menu__panel" role="menu"><a role="menuitem" href="https://x.com/shraddhaha/status/2136480658331685040" target="_blank" rel="noopener">christmas party</a><a role="menuitem" href="https://x.com/shraddhaha/status/2121672841229971660" target="_blank" rel="noopener">potluck</a><a role="menuitem" href="https://x.com/shraddhaha/status/2111705041430311204" target="_blank" rel="noopener">garba night</a></span></span>`
         ]
     },
 
     // About section content (structured)
     aboutContent: {
         intro: ``,
-        mainText: `i’m on the model APIs team at <a href="https://www.sarvam.ai/" target="_blank" class="highlight peach">Sarvam</a>, India’s full-stack sovereign AI company. i help the biggest companies in India build with our STT, TTS, LLM and vision APIs, whatever it takes`,
+        mainText: `i’m on the model APIs team at <a href="https://www.sarvam.ai/" target="_blank" class="highlight peach">Sarvam</a>, India’s full-stack sovereign AI company. i help the biggest companies in India build with our STT, TTS, LLM and vision APIs`,
         mainText2: `before Sarvam, i worked at <a href="https://www.zs.com/" target="_blank" class="highlight blue">ZS Associates</a>, a pharma-focused management consulting firm, where i helped build agentic AI products for some of the biggest pharma companies in the world`,
         debateText: `for 4 years in college, i was a debate nerd & spent my weekends competing in debate tournaments, winning <a href="https://drive.google.com/drive/folders/1eCzRW-W-MMtbEWGfZ1S08gK0i4EJnvmC" target="_blank" class="highlight lavender">50+ awards</a> at national & international levels`,
         learnAboutMe: {

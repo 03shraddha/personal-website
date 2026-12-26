@@ -6,6 +6,18 @@
 // Prevent browser from restoring previous scroll position on reload
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
+// Every link to another site opens in a new tab, so this page stays open.
+// One rule for the whole site, including links that come from Supabase content.
+document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    let url;
+    try { url = new URL(a.href, location.href); } catch (_) { return; }
+    if (!/^https?:$/.test(url.protocol) || url.origin === location.origin) return;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+}, true);
+
 // 🔧 SUPABASE CONFIGURATION
 const SUPABASE_URL = 'https://ptoykobcidzgewmtiomp.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB0b3lrb2JjaWR6Z2V3bXRpb21wIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njk1ODQ0MDYsImV4cCI6MjA4NTE2MDQwNn0.7kP4Dk4paoIzGMfwYmswlyrQhSTSS-3qVMEPjrU0HvE';
@@ -261,6 +273,28 @@ function loadContent() {
         document.getElementById('hello-learning-list').innerHTML = CONTENT.helloLearning.items
             .map(item => `<li>${item}</li>`)
             .join('');
+
+        // Small click-to-open menus inside the list (e.g. "how to host well" → two tweets)
+        document.querySelectorAll('.link-menu').forEach(menu => {
+            const trigger = menu.querySelector('.link-menu__trigger');
+            const setOpen = open => {
+                menu.classList.toggle('is-open', open);
+                trigger.setAttribute('aria-expanded', String(open));
+            };
+            trigger.addEventListener('click', e => {
+                e.stopPropagation();
+                setOpen(!menu.classList.contains('is-open'));
+            });
+            document.addEventListener('click', e => {
+                if (!menu.contains(e.target)) setOpen(false);
+            });
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape' && menu.classList.contains('is-open')) {
+                    setOpen(false);
+                    trigger.focus();
+                }
+            });
+        });
     }
 
     document.getElementById('contact-line').innerHTML = CONTENT.contactLine;
