@@ -99,13 +99,13 @@ const CONTENT = {
             company: "Sarvam AI",
             companyUrl: "https://www.sarvam.ai/",
             date: "2026 - Present",
-            briefDescription: `I help the biggest companies in India build with our STT, TTS, LLM and vision APIs, whatever it takes.`,
+            briefDescription: `I help the biggest companies in India build with our STT, TTS, LLM and vision APIs.`,
             expandedContent: `
                 <p>★ <strong>Getting to production:</strong><br>
-                Whatever it takes to get our APIs into their production systems. That means integration help, debugging, and architecting the pipeline with their engineers.</p>
+                I help get our APIs into their production systems. That means integration help, debugging, and architecting the pipeline with their engineers.</p>
 
                 <p>★ <strong>Closing the loop:</strong><br>
-                I pass what customers tell me to the research team, so it shapes the roadmap. I also run the less glamorous side: commercials and customers' procurement teams.</p>
+                I pass what customers tell me to the research team, and I work with engineering like a product manager would to shape the roadmap and releases.</p>
             `
         },
         {
@@ -272,6 +272,7 @@ const CONTENT = {
     // VIDEOS - LinkedIn video posts, newest first (shown under the "watch me" toggle in thoughts)
     videosUrl: "https://www.linkedin.com/in/shraddha-kulkarni-6abb5a188/recent-activity/videos/",
     videos: [
+        { title: "a smol vlog from a smol coorg vacation", url: "https://x.com/shraddhaha/status/2135617893744463923", date: "Dec 23, 2026", duration: "4:03", poster: "https://pbs.twimg.com/amplify_video_thumb/2135617312514596865/img/jVRYtxQFO8qOiQfz?format=jpg&name=large" },
         { title: "what does it take to build an llm token factory?", url: "https://www.linkedin.com/feed/update/urn:li:activity:7528411403058147328/", date: "Nov 17, 2026", duration: "9:34", poster: "https://media.licdn.com/dms/image/v2/D4D05AQEMjc4QmCIb9w/videocover-high/B4DaHpKCC2KIBY-/0/1794913090524?e=2147483647&v=beta&t=qLLtbVeS3hZVT-WKSRdszRY13uMb7Ap0azkpq7BndjM", video: "https://dms.licdn.com/playlist/vid/v2/D4D05AQEMjc4QmCIb9w/mp4-720p-30fp-crf28/B4DaHpKCC2KICI-/0/1794913126136?e=2147483647&v=beta&t=_qslH5r1PXp1rEMm0B8PN0wWPzMQfjYLlbNK2XKtYv8" },
         { title: "what happens when you send a request to an LLM API?", url: "https://www.linkedin.com/feed/update/urn:li:activity:7520175785215848448/", date: "Oct 25, 2026", duration: "13:27", poster: "https://media.licdn.com/dms/image/v2/D4D05AQH1HFQ7L6lPWg/videocover-high/B4DaF0Hsk3KQBM-/0/1792949548377?e=2147483647&v=beta&t=ndsHlUrO0E_j9XRSS-BUzcJqNTA8auzb8raocZbX3wo", video: "https://dms.licdn.com/playlist/vid/v2/D4D05AQH1HFQ7L6lPWg/mp4-720p-30fp-crf28/B4DaF0Hsk3KQB8-/0/1792949619023?e=2147483647&v=beta&t=qXFAFtnz9OadntX7zS32ayPSBju5CEDzOMSuwOzmYu0" },
         { title: "stop building voice agents that sound like voice agents", url: "https://www.youtube.com/watch?v=JcAWR8eg-8o", date: "Oct 20, 2026", duration: "22:23", poster: "https://i.ytimg.com/vi/JcAWR8eg-8o/maxresdefault.jpg", youtube: "JcAWR8eg-8o" },

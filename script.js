@@ -636,6 +636,11 @@ function renderThoughtsVideos() {
                 btn.replaceWith(frame);
                 return;
             }
+            if (!video.video) {
+                // X videos can't play inline, so open the post in a new tab
+                window.open(video.url, '_blank', 'noopener');
+                return;
+            }
             const player = document.createElement('video');
             player.src = video.video;
             player.poster = video.poster;
