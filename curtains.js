@@ -1,12 +1,10 @@
-/* Curtain intro. On the first visit of a session, two sheer ivory linen
+/* Curtain intro. Every time someone opens the site, two sheer ivory linen
    curtains cover 80% of the site, with a small gap in the middle.
    - A click or tap anywhere (or a scroll, or a key) slides both curtains back
      off the sides of the screen, and then they are gone.
    - If nobody touches them, they open on their own after AUTO_OPEN_MS.
-   Add ?curtains=1 to the URL to see them again. */
+*/
 (function () {
-    const params = new URLSearchParams(location.search);
-    if (params.get('curtains') !== '1' && sessionStorage.getItem('curtains-opened')) return;
 
     const AUTO_OPEN_MS = 7000;   // open on their own after this long
     const OPEN_MS = 1400;        // how long the curtains take to glide away
@@ -30,7 +28,6 @@
         if (done) return;
         done = true;
         clearTimeout(autoTimer);
-        sessionStorage.setItem('curtains-opened', '1');
         root.classList.remove('curtains-closed');      // the page can scroll again
         el.classList.add('is-open');                   // slide away; clicks reach the site
         setTimeout(() => el.remove(), reduce ? 300 : OPEN_MS + 50);
