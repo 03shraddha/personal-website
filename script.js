@@ -2531,28 +2531,25 @@ function initPhotoGallery() {
  */
 // Remove tracking tags (utm_*, share ids, click ids) from a link. Keeps the rest,
 // such as a YouTube start time (t) or a page anchor.
+// Show plain links: no tracking tags, share codes, start times or anchors.
+// Only the query keys a page needs to load stay (YouTube video id, Hacker News item id).
 function cleanUrl(raw) {
     if (!raw) return raw;
     let u;
-    try { u = new URL(raw); } catch { return raw; }
-    const host = u.hostname.replace(/^www\./, '');
-    const isX = /^(x|twitter|mobile\.twitter)\.com$/.test(host);
-    const isShareSi = /(^|\.)(youtube\.com|youtu\.be|spotify\.com)$/.test(host);
-    const isYouTube = /(^|\.)(youtube\.com|youtu\.be)$/.test(host);
-    // Substack posts live at /p/<slug>, also on custom domains. r= is a referral code there.
-    const isSubstackPost = /(^|\.)substack\.com$/.test(host) || /^\/p\//.test(u.pathname);
-    for (const key of [...u.searchParams.keys()]) {
-        const k = key.toLowerCase();
-        if (k.startsWith('utm_') || k.startsWith('syn-') ||
-            ['fbclid', 'gclid', 'dclid', 'msclkid', 'mc_cid', 'mc_eid', 'igsh', 'igshid',
-             'ref_src', 'ref_url', '_hsenc', '_hsmi', 'mkt_tok', 'twclid',
-             'triedredirect', 'hide_intro_popup', 'rcm'].includes(k) ||
-            (isShareSi && k === 'si') || (isYouTube && k === 'pp') ||
-            (isSubstackPost && k === 'r') || (isX && (k === 's' || k === 't'))) {
-            u.searchParams.delete(key);
-        }
+    try { u = new URL(raw.trim()); } catch { return raw; }
+    const host = u.hostname.replace(/^www\./, '').replace(/^m\./, '');
+    const keep = {
+        'youtube.com': u.pathname === '/watch' ? ['v'] : [],
+        'news.ycombinator.com': ['id']
+    }[host] || [];
+    const params = new URLSearchParams();
+    for (const k of keep) {
+        const v = u.searchParams.get(k);
+        if (v) params.set(k, v);
     }
-    return u.toString().replace(/\?(#|$)/, '$1');
+    u.search = params.toString();
+    u.hash = '';
+    return u.toString();
 }
 
 function initContentCalendar() {
