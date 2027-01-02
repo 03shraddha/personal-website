@@ -30,6 +30,69 @@
   var M2 = 'WEB . SHRADDHA-KULKARNI.COM';
   var M3 = 'SUBSTACK . @SHRADDHAHA';
   var TAG = 'MORE THAN A RÉSUMÉ';
+
+  // Same layout as the letterhead, but every row holds one complete sentence from the
+  // "fav quotes" list in content.js, split at a natural pause across the row's pieces, so
+  // anything you read left to right makes sense. The top line of a block is the author.
+  // If the quotes are not there, the fixed lines above are used.
+  var pools = null, slotCache = {};
+  function splitLine(text, parts, maxLen) {
+    var words = text.split(/\s+/), n = words.length, best = null;
+    var minLen = parts === 2 ? 14 : parts === 3 ? 10 : 1;
+    function len(a, b) { return words.slice(a, b).join(' ').length; }
+    function score(cuts) {
+      var segs = [], prev = 0, sc = 0;
+      cuts.concat([n]).forEach(function (c) { segs.push([prev, c]); prev = c; });
+      for (var i = 0; i < segs.length; i++) {
+        var l = len(segs[i][0], segs[i][1]);
+        if (!l || l > maxLen || l < minLen) return null;
+        // never cut inside [brackets]
+        if (i < segs.length - 1 && /\[[^\]]*$/.test(words.slice(0, segs[i][1]).join(' '))) return null;
+        if (i < segs.length - 1 && /[,;:\u2014]$/.test(words[segs[i][1] - 1])) sc -= 12; // cut at a pause
+      }
+      var ls = segs.map(function (g) { return len(g[0], g[1]); });
+      return sc + (Math.max.apply(null, ls) - Math.min.apply(null, ls));
+    }
+    if (parts === 1) return text.length <= maxLen ? [text] : null;
+    for (var i = 1; i < n; i++) {
+      if (parts === 2) { var s2 = score([i]); if (s2 !== null && (!best || s2 < best.s)) best = { s: s2, c: [i] }; continue; }
+      for (var j = i + 1; j < n; j++) { var s3 = score([i, j]); if (s3 !== null && (!best || s3 < best.s)) best = { s: s3, c: [i, j] }; }
+    }
+    if (!best) return null;
+    var out = [], prev = 0;
+    best.c.concat([n]).forEach(function (c) { out.push(words.slice(prev, c).join(' ')); prev = c; });
+    return out;
+  }
+  function getPools() {
+    if (pools) return pools;
+    // intro.js runs before content.js; until the quotes exist, use the letterhead and try again next frame.
+    if (typeof CONTENT === 'undefined' || !(CONTENT.quotes || []).length) return null;
+    var p = { two: [], three: [], one: [] };
+    CONTENT.quotes.forEach(function (q) {
+      var by = String(q.by || '').replace(/\s*\(.*?\)\s*/g, ' ').split(/[,|]/)[0].trim().toUpperCase();
+      var text = String(q.text || '').replace(/\u2026$/, '');
+      (text.match(/[^.?!]+[.?!]+["\u201d']?/g) || []).forEach(function (raw) {
+        var t = raw.trim().toUpperCase();
+        if (/^(WHICH|AND|OR)\b/.test(t)) return; // needs the sentence before it
+        var two = splitLine(t, 2, 44), three = splitLine(t, 3, 26), one = splitLine(t, 1, 26);
+        if (two) p.two.push({ by: by, parts: two });
+        if (three) p.three.push({ by: by, parts: three });
+        if (one) p.one.push({ by: by, parts: one });
+      });
+    });
+    if (!p.two.length || !p.three.length) return null;
+    if (!p.one.length) p.one = p.three.map(function (x) { return { by: x.by, parts: [x.by] }; });
+    return (pools = p);
+  }
+  function slots(key) {
+    var p = getPools();
+    if (!p) return [NAME, LEFT, RIGHT, ADDR, ADDR, M1, M2, M3, TAG];
+    if (slotCache[key]) return slotCache[key];
+    var k = Math.abs(key), a = p.two[k % p.two.length], b = p.two[(k + 3) % p.two.length];
+    if (b === a) b = p.two[(k + 1) % p.two.length];
+    var c = p.three[(k * 2 + 1) % p.three.length], d = p.one[(k * 5 + 2) % p.one.length];
+    return (slotCache[key] = [a.by || NAME, a.parts[0], a.parts[1], b.parts[0], b.parts[1], c.parts[0], c.parts[1], c.parts[2], d.parts[0]]);
+  }
   var TITLE = ["shraddha's corner", 'of the internet'];
 
   // Same as the site's name heading: Inter 500, letter-spacing -0.01em.
@@ -126,18 +189,18 @@
 
   // A "wide" letterhead block, as in the blue frame and the final frame.
   // visible(i) decides per line, so lines can pop in one at a time.
-  function wideBlock(c, x, y, size, lh, trackTag, visible) {
+  function wideBlock(c, x, y, size, lh, trackTag, visible, key) {
     var a = function (i) { return !visible || visible(i); };
-    var bw = blockWidth(c, size);
-    if (a(0)) spaced(c, NAME, x, y, size, 0.3);
-    if (a(1)) { spaced(c, LEFT, x - bw * 0.25, y + lh, size, 0.02); spaced(c, RIGHT, x + bw * 0.25, y + lh, size, 0.02); }
-    if (a(2)) { spaced(c, ADDR, x - bw * 0.25, y + lh * 2, size, 0.02); spaced(c, ADDR, x + bw * 0.25, y + lh * 2, size, 0.02); }
+    var bw = blockWidth(c, size), t = slots(key || 0);
+    if (a(0)) spaced(c, t[0], x, y, size, 0.3);
+    if (a(1)) { spaced(c, t[1], x - bw * 0.25, y + lh, size, 0.02); spaced(c, t[2], x + bw * 0.25, y + lh, size, 0.02); }
+    if (a(2)) { spaced(c, t[3], x - bw * 0.25, y + lh * 2, size, 0.02); spaced(c, t[4], x + bw * 0.25, y + lh * 2, size, 0.02); }
     if (a(3)) {
-      spaced(c, M1, x - bw * 0.36, y + lh * 3, size, 0.02);
-      spaced(c, M2, x, y + lh * 3, size, 0.2);
-      spaced(c, M3, x + bw * 0.36, y + lh * 3, size, 0.02);
+      spaced(c, t[5], x - bw * 0.36, y + lh * 3, size, 0.02);
+      spaced(c, t[6], x, y + lh * 3, size, 0.02);
+      spaced(c, t[7], x + bw * 0.36, y + lh * 3, size, 0.02);
     }
-    if (a(4)) spaced(c, TAG, x, y + lh * 4, size, trackTag);
+    if (a(4)) spaced(c, t[8], x, y + lh * 4, size, trackTag);
   }
 
   // ---- Scenes ----
@@ -158,12 +221,12 @@
     var y = cy() - 470 * u, b = 0;
     while (y > lh * u) y -= (5 * lh + 26) * u;
     while (y < H + lh * u) {
-      var x = cx();
-      spaced(c, NAME, x, y, size, 0.06);
-      spaced(c, LEFT + '   ' + RIGHT, x + 60 * u, y + lh * u, size, 0.02);
-      spaced(c, ADDR + '    ' + ADDR, x - 40 * u, y + 2 * lh * u, size, 0.02);
-      spaced(c, M1 + '          ' + M2 + '          ' + M3, x, y + 3 * lh * u, size, 0.02);
-      spaced(c, TAG, x, y + 4 * lh * u, size, 0.06);
+      var x = cx(), t = slots(500 + b);
+      spaced(c, t[0], x, y, size, 0.06);
+      spaced(c, t[1] + '   ' + t[2], x + 60 * u, y + lh * u, size, 0.02);
+      spaced(c, t[3] + '    ' + t[4], x - 40 * u, y + 2 * lh * u, size, 0.02);
+      spaced(c, t[5] + '          ' + t[6] + '          ' + t[7], x, y + 3 * lh * u, size, 0.02);
+      spaced(c, t[8], x, y + 4 * lh * u, size, 0.06);
       y += (5 * lh + gaps[b++ % gaps.length]) * u;
     }
     c.globalAlpha = 1;
@@ -183,7 +246,7 @@
       if (y > H + 50 * u) break;
       var off = row % 2 ? colW / 2 : 0;
       for (var col = -2; col <= 2; col++) {
-        wideBlock(c, cx() + (col * colW + off) * u, y, size, lh * u, 1.1);
+        wideBlock(c, cx() + (col * colW + off) * u, y, size, lh * u, 1.1, null, 200 + (row + 2) * 10 + col);
       }
     }
   }
@@ -212,8 +275,7 @@
         var key = ri * 10 + col;
         var starts = [0, 1, 2, 3, 4].map(function () { return 31 + Math.floor(r() * 5); });
         wideBlock(c, cx() + (row[1] + col * colW) * u, cy() + row[0] * u, size, lh, 1.2,
-          function (i) { return f >= starts[i]; });
-        void key;
+          function (i) { return f >= starts[i]; }, 300 + key);
       }
     });
   }
