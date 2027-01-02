@@ -332,6 +332,8 @@ const CONTENT = {
     // { text, by, url (original), linkLabel, more: true if the text is cut short }
     // ==========================================
     quotes: [
+        { text: "As you become an adult, you realize that things around you weren\u2019t just always there; people made them happen. But only recently have I started to internalize how much tenacity *everything* requires. That hotel, that park, that railway. The world is a museum of passion projects.", by: "John Collison",
+          url: "https://x.com/search?q=%22museum%20of%20passion%20projects%22%20from%3Acollision&f=live", linkLabel: "see the original tweet" },
         { text: "\u201cAs you start to walk on the way, the way appears.\u201d Clarity doesn\u2019t come before action. It comes from action.", by: "Rumi",
           url: "https://d2w9rnfcy7mm78.cloudfront.net/54653654/original_8402b9b4d10383fad0871afc38249ac0.jpg?1797853733?bc=0", linkLabel: "see the source" },
         { text: "Climb mountains not so the world can see you, but so you can see the world.", by: "David McCullough Jr.",
