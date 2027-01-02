@@ -1,0 +1,194 @@
+/* ===================================
+   Room: the first screen. Retro objects sit on the paper around the site title.
+   Click or tap an object to go to that section; scroll for the rest.
+   =================================== */
+
+.room {
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    min-height: 560px;
+    /* Same text column as .main-content, so the right margin matches the rest of the site. */
+    margin-left: calc(var(--sidebar-width) + 60px + 40px);
+    margin-right: 120px;
+    max-width: calc(var(--content-max-width) + 20px);
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.room-title {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    text-align: center;
+    color: var(--color-text);
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.room-item {
+    --size: 104px;
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--size);
+    margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    color: var(--color-text);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    z-index: 1;
+}
+
+.room-item img {
+    display: block;
+    width: 100%;
+    height: var(--img-h, 78px);
+    object-fit: contain;
+    transform: rotate(var(--r, 0deg));
+    filter: drop-shadow(0 3px 0 rgba(90, 75, 55, 0.14));
+    transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1), filter 200ms ease;
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+
+.room-item.is-pixel img {
+    image-rendering: pixelated;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .room-item:hover img {
+        transform: rotate(var(--r, 0deg)) translateY(-3px);
+    }
+}
+
+.room-item:active img {
+    transform: rotate(var(--r, 0deg)) scale(0.97);
+}
+
+.room-item:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 6px;
+    border-radius: 8px;
+}
+
+/* Label: always visible under its object. */
+.room-label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    color: var(--color-text);
+    transition: color 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .room-item:hover .room-label {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+}
+
+.room-hints {
+    position: absolute;
+    left: 50%;
+    bottom: 28px;
+    transform: translateX(-50%);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    gap: 18px;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.room-hints li::before {
+    content: "·";
+    margin-right: 18px;
+}
+
+.room-hints li:first-child::before {
+    content: none;
+}
+
+/* Objects land on the page one after another, once the intro has finished. */
+@media (prefers-reduced-motion: no-preference) {
+    html:not(.lh-intro-playing) .room-item {
+        animation: room-drop 420ms cubic-bezier(0.23, 1, 0.32, 1) both;
+        animation-delay: var(--d, 0ms);
+    }
+    html:not(.lh-intro-playing) .room-title,
+    html:not(.lh-intro-playing) .room-hints {
+        animation: room-fade 500ms ease both;
+    }
+    html:not(.lh-intro-playing) .room-hints {
+        animation-delay: 700ms;
+    }
+}
+
+@keyframes room-drop {
+    from { opacity: 0; transform: translateY(-14px) scale(0.95); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes room-fade {
+    from { opacity: 0; }
+}
+
+/* ---------- Phones and small tablets ---------- */
+@media (max-width: 900px) {
+    .room {
+        margin-left: 0;
+        margin-right: 0;
+        max-width: none;
+        min-height: 520px;
+    }
+
+    .room-item {
+        --size: 76px;
+        --img-h: 58px;
+        left: var(--mx, var(--x));
+        top: var(--my, var(--y));
+        gap: 4px;
+    }
+
+    .room-label {
+        font-size: 0.6875rem;
+    }
+
+    .room-title {
+        top: 47%;
+        font-size: 1.5rem;
+    }
+
+    /* Sit above the floating social bar. */
+    .room-hints {
+        bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        font-size: 0.625rem;
+    }
+
+    .room-hints li::before {
+        content: none;
+    }
+}

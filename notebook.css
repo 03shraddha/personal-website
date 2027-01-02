@@ -70,6 +70,36 @@ body:not(.mode-sunny)::before {
     }
 }
 
+/* Phones: the screen is the right-hand page, so the spine runs down the left edge. */
+@media (max-width: 768px) {
+    body:not(.mode-sunny)::after {
+        content: "";
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 18px;
+        z-index: 0;
+        pointer-events: none;
+        background:
+            repeating-linear-gradient(to bottom,
+                transparent 0 40px,
+                rgba(255, 255, 255, 0.95) 40px 52px,
+                transparent 52px 60px) 6px 0 / 2.5px 100% no-repeat,
+            repeating-linear-gradient(to bottom,
+                transparent 0 41px,
+                rgba(70, 60, 45, 0.45) 41px 53px,
+                transparent 53px 60px) 8.5px 0 / 1.5px 100% no-repeat,
+            linear-gradient(to right,
+                rgba(55, 46, 34, 0.38) 0,
+                rgba(80, 68, 50, 0.20) 3px,
+                rgba(255, 255, 255, 0.5) 4.5px,
+                rgba(80, 68, 50, 0.12) 6px,
+                rgba(80, 68, 50, 0.04) 12px,
+                rgba(0, 0, 0, 0) 18px);
+    }
+}
+
 /* ---------- Handwritten section titles ---------- */
 
 .section-title.hand-title {
@@ -83,14 +113,14 @@ body:not(.mode-sunny)::before {
     display: inline-block;
 }
 
-.hand-title .hand-ink {
-    display: inline-block;
-    clip-path: inset(-10% 100% -20% -2%);
+/* Typed out: each letter appears one after another. Clearing is instant. */
+.hand-title .hand-ch {
+    opacity: 0;
 }
 
-.hand-title.is-written .hand-ink {
-    clip-path: inset(-10% -2% -20% -2%);
-    transition: clip-path var(--write-ms, 900ms) cubic-bezier(0.45, 0.05, 0.55, 0.95);
+.hand-title.is-written .hand-ch {
+    opacity: 1;
+    transition: opacity 1ms linear calc(var(--i) * var(--step, 60ms));
 }
 
 @media (max-width: 768px) {
@@ -98,7 +128,7 @@ body:not(.mode-sunny)::before {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .hand-title .hand-ink { clip-path: none; }
+    .hand-title .hand-ch { opacity: 1; transition: none; }
 }
 
 /* ---------- Components on paper ---------- */

@@ -1,0 +1,115 @@
+/* content section on phones: reach */
+
+/* Keep the section and calendar header clear of the fixed top buttons
+   (hamburger top-left, music/mode pills top-right: both end near y=64px). */
+@media (max-width: 700px) {
+    #content,
+    #content-calendar-view,
+    .calendar-header,
+    #consume-list {
+        scroll-margin-top: 80px;
+    }
+
+    /* Month arrows: same 36px look, 44px hit area */
+    .calendar-nav {
+        position: relative;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+        transition: transform 0.15s cubic-bezier(0.23, 1, 0.32, 1), color 0.2s ease, background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+    }
+    .calendar-nav::before {
+        content: "";
+        position: absolute;
+        inset: -5px;
+        border-radius: 50%;
+    }
+    .calendar-nav:active {
+        transform: scale(0.95);
+    }
+
+    /* View toggle: full 44px tall buttons */
+    .view-toggle-btn {
+        min-height: 44px;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+        transition: color 0.25s ease, transform 0.15s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .view-toggle-btn:active {
+        transform: scale(0.95);
+    }
+
+    /* "latest" pill, beside the month name (left is set by reach.js) */
+    .calendar-header {
+        position: relative;
+    }
+    .reach-latest {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        z-index: 2;
+        height: 20px;
+        padding: 0 8px;
+        font-family: var(--font-body);
+        font-size: 0.6875rem;
+        font-weight: 500;
+        line-height: 18px;
+        letter-spacing: 0.01em;
+        text-transform: lowercase;
+        color: var(--color-text-muted);
+        background: var(--color-card-bg, #fff);
+        border: 1px solid var(--color-border);
+        border-radius: 999px;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-50%) scale(0.96);
+        transform-origin: left center;
+        transition: opacity 0.15s cubic-bezier(0.23, 1, 0.32, 1), transform 0.15s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .reach-latest::before {
+        content: "";
+        position: absolute;
+        inset: -12px -3px;
+    }
+    .reach-latest.is-shown {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(-50%) scale(1);
+    }
+    .reach-latest.is-shown:active {
+        transform: translateY(-50%) scale(0.95);
+    }
+    .reach-latest:focus-visible {
+        outline: 2px solid var(--color-text);
+        outline-offset: 2px;
+    }
+}
+
+@media (max-width: 700px) and (hover: hover) and (pointer: fine) {
+    .reach-latest:hover {
+        color: var(--color-text);
+        border-color: var(--color-text-muted);
+    }
+}
+
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+    .calendar-nav,
+    .view-toggle-btn,
+    .reach-latest {
+        transition: none;
+    }
+    .calendar-nav:active,
+    .view-toggle-btn:active {
+        transform: none;
+    }
+    .reach-latest.is-shown:active {
+        transform: translateY(-50%);
+    }
+}
+
+/* The pill is phone only */
+@media (min-width: 701px) {
+    .reach-latest { display: none; }
+}

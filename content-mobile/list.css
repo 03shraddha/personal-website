@@ -1,0 +1,166 @@
+/* content section on phones: list */
+/* Light reading-list rows: dot, 2-line title, muted "host · date" line. */
+@media (max-width: 700px) {
+    #consume-list .content-date-group,
+    #consume-list .content-date-group.highlighted,
+    #consume-list .content-date-group.highlight-fade {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+    }
+
+    /* Small group heading that sticks below the fixed menu buttons */
+    #consume-list .content-date-header {
+        position: sticky;
+        top: 64px;
+        z-index: 2;
+        margin: 0;
+        padding: 10px 0 4px;
+        font-size: 0.6875rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        color: var(--color-text-muted, #888);
+        /* paper color, slightly see-through so the paper grain still shows */
+        background: rgba(250, 249, 244, 0.95);
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+        border-bottom: 0;
+    }
+
+    #consume-list .content-date-group.highlighted .content-date-header {
+        color: var(--color-text, #2a2a2a);
+    }
+
+    /* One compact row = one tap target */
+    #consume-list .content-clean-item {
+        position: relative;
+        display: grid;
+        grid-template-columns: 8px minmax(0, 1fr) auto;
+        column-gap: 12px;
+        row-gap: 2px;
+        align-items: start;
+        min-height: 44px;
+        padding: 8px 8px 8px 4px;
+        margin: 0 -8px 0 -4px;
+        border-bottom: 0;
+        border-radius: 10px;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1),
+                    background-color 160ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    #consume-list .content-clean-item:active {
+        background-color: rgba(0, 0, 0, 0.045);
+        transform: scale(0.985);
+    }
+
+    /* Category pill becomes a small colored dot */
+    #consume-list .content-item-category {
+        grid-column: 1;
+        grid-row: 1;
+        width: 8px;
+        height: 8px;
+        margin: 7px 0 0;
+        padding: 0;
+        border-radius: 50%;
+        font-size: 0;
+        line-height: 0;
+        overflow: hidden;
+        background: #f5a855;
+    }
+    #consume-list .content-item-category.video { background: #6f9ef0; }
+    #consume-list .content-item-category.podcast { background: #5bb9a4; }
+
+    /* Title: up to two lines */
+    #consume-list .content-clean-link {
+        grid-column: 2;
+        grid-row: 1;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        overflow: hidden;
+        font-size: 0.9375rem;
+        font-weight: 500;
+        line-height: 1.35;
+        color: var(--color-text, #2a2a2a);
+        text-decoration: none;
+    }
+
+    #consume-list .content-clean-link[href]:not([href="javascript:void(0)"]) {
+        text-decoration: none;
+        color: var(--color-text, #2a2a2a);
+    }
+
+    #consume-list .content-clean-link[href]:not([href="javascript:void(0)"])::after {
+        color: var(--color-text-muted, #888);
+        font-size: 0.75rem;
+    }
+
+    /* Stretch the link over the whole row so the row is one tap target */
+    #consume-list .content-clean-link::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+    }
+
+    /* Muted meta line: host · short date (filled by list.js) */
+    #consume-list .content-clean-source {
+        display: none;
+    }
+
+    #consume-list .content-clean-item[data-lst-meta]::after {
+        content: attr(data-lst-meta);
+        grid-column: 2;
+        grid-row: 2;
+        font-size: 0.75rem;
+        line-height: 1.3;
+        color: var(--color-text-muted, #888);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    #consume-list .content-admin-actions {
+        grid-column: 3;
+        grid-row: 1 / span 2;
+        position: relative;
+        z-index: 1;
+        opacity: 1;
+        margin: 0;
+    }
+
+    /* Thumb-friendly pagination */
+    #consume-list .content-list-pagination {
+        gap: 12px;
+        padding: 16px 0 8px;
+        margin-top: 12px;
+    }
+
+    #consume-list .pagination-btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 0 18px;
+        border-radius: 22px;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    #consume-list .pagination-btn:active:not(:disabled) {
+        transform: scale(0.96);
+    }
+}
+
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+    #consume-list .content-clean-item,
+    #consume-list .pagination-btn {
+        transition: none;
+    }
+    #consume-list .content-clean-item:active,
+    #consume-list .pagination-btn:active:not(:disabled) {
+        transform: none;
+    }
+}

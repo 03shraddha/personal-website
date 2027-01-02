@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
     <!-- Content Security Policy: limits where scripts, data and frames can load from -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' data: https://ptoykobcidzgewmtiomp.supabase.co wss://ptoykobcidzgewmtiomp.supabase.co https://api.rss2json.com https://api.allorigins.win https://corsproxy.io; frame-src https://www.youtube.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' data: https://ptoykobcidzgewmtiomp.supabase.co wss://ptoykobcidzgewmtiomp.supabase.co https://api.rss2json.com https://api.allorigins.win https://corsproxy.io; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://buymeacoffee.com https://www.buymeacoffee.com; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="theme-color" content="#ffffff">
     <title>shraddha's corner on the internet</title>
@@ -67,14 +68,15 @@
     }
     </script>
 
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=20270102t">
     <link rel="stylesheet" href="stickers.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Special+Elite&family=Shantell+Sans:wght@500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="notebook.css">
-    <link rel="stylesheet" href="intro.css">
-    <script src="intro.js"></script>
+    <link rel="stylesheet" href="notebook.css?v=20270102t">
+    <link rel="stylesheet" href="room.css?v=20270102t">
+    <link rel="stylesheet" href="intro.css?v=20270102t">
+    <script src="intro.js?v=20270102t"></script>
     <!-- SPA routing: decode path redirected from 404.html -->
     <script>
       (function() {
@@ -88,6 +90,10 @@
         }
       })();
     </script>
+    <link rel="stylesheet" href="content-mobile/swipe.css?v=20270102t">
+    <link rel="stylesheet" href="content-mobile/card.css?v=20270102t">
+    <link rel="stylesheet" href="content-mobile/reach.css?v=20270102t">
+    <link rel="stylesheet" href="content-mobile/list.css?v=20270102t">
 </head>
 <body>
     <!-- Atmosphere Modes: warm gradient backing (Sunny) -->
@@ -140,7 +146,7 @@
         <div class="sidebar-overlay" id="sidebar-overlay"></div>
         <div class="sidebar-content">
             <ul>
-                <li><a href="/"          class="nav-link active" data-section="hello">hello</a></li>
+                <li><a href="/hello"     class="nav-link active" data-section="hello">hello</a></li>
                 <li><a href="/about"     class="nav-link" data-section="about">about</a></li>
                 <li><a href="/work"      class="nav-link" data-section="work">work</a></li>
                 <li><a href="/thoughts"  class="nav-link" data-section="thoughts">made by me</a></li>
@@ -151,6 +157,21 @@
             </ul>
         </div>
     </nav>
+
+    <!-- Room: first screen. Objects link to sections; see room.js -->
+    <div class="room" aria-label="Rooms of this website">
+        <p class="room-title">shraddha's corner<br>on the internet</p>
+        <a class="room-item is-pixel" href="/about" data-section="about" style="--x:50%;--y:15%;--mx:50%;--my:18%;--d:0ms"><img src="objects/win-notepad.svg" alt="" draggable="false"><span class="room-label">about</span></a>
+        <a class="room-item" href="/work" data-section="work" style="--x:75%;--y:30%;--mx:78%;--my:31%;--d:70ms"><img src="objects/mac.png" alt="" draggable="false"><span class="room-label">work</span></a>
+        <a class="room-item is-pixel" href="/thoughts" data-section="thoughts" style="--x:75%;--y:62%;--mx:78%;--my:58%;--d:140ms"><img src="objects/easel.gif" alt="" draggable="false"><span class="room-label">made by me</span></a>
+        <a class="room-item is-pixel" href="/content" data-section="content" style="--x:50%;--y:78%;--mx:50%;--my:71%;--d:210ms"><img src="objects/books.gif" alt="" draggable="false"><span class="room-label">content worth consuming</span></a>
+        <a class="room-item" href="/photos" data-section="photos" style="--x:25%;--y:62%;--mx:22%;--my:58%;--d:280ms"><img src="objects/window.png" alt="" draggable="false"><span class="room-label">camera roll</span></a>
+        <a class="room-item" href="/guestbook" data-section="guestbook" style="--x:25%;--y:30%;--mx:22%;--my:31%;--d:350ms"><img src="objects/welcome-mat.png" alt="" draggable="false"><span class="room-label">guestbook</span></a>
+        <ul class="room-hints" aria-hidden="true">
+            <li>click one to visit</li>
+            <li>scroll to read more</li>
+        </ul>
+    </div>
 
     <!-- Main Content -->
     <main class="main-content">
@@ -497,7 +518,14 @@
         <!-- Coffee Section -->
         <section id="coffee" class="section">
             <h2 class="section-title">buy me a coffee!</h2>
-            <p class="coffee-text">thank you for stopping by :) if you like my work, you can <span class="coffee-nowrap"><a id="coffee-link" href="https://buymeacoffee.com/shraddhakulkarni" target="_blank" rel="noopener noreferrer">buy me a coffee</a>&nbsp;<span class="coffee-cup" aria-hidden="true">☕</span></span></p>
+            <div class="coffee-text">
+                <p>this little home on the internet is built with care in free time and late nights.</p>
+                <p>if you enjoy wandering around and want to help me keep it going, you can <span class="coffee-nowrap"><a id="coffee-link" href="https://buymeacoffee.com/shraddhakulkarni" target="_blank" rel="noopener noreferrer">buy me a coffee</a>&nbsp;<span class="coffee-cup" aria-hidden="true">☕</span></span></p>
+            </div>
+            <div class="coffee-jar">
+                <iframe class="coffee-widget" title="Support Shraddha on Buy Me a Coffee" loading="lazy" frameborder="0"
+                    src="https://buymeacoffee.com/widget/page/shraddhakulkarni?description=Support%20me&amp;color=%23FFC4A3"></iframe>
+            </div>
         </section>
 
 
@@ -558,9 +586,14 @@
 
 
     <!-- IMPORTANT: content.js must be loaded BEFORE script.js -->
-    <script src="content.js"></script>
-    <script src="script.js"></script>
-    <script src="notebook.js"></script>
+    <script src="content.js?v=20270102t"></script>
+    <script src="script.js?v=20270102t"></script>
+    <script src="notebook.js?v=20270102t"></script>
+    <script src="room.js?v=20270102t"></script>
+    <script src="content-mobile/swipe.js?v=20270102t"></script>
+    <script src="content-mobile/card.js?v=20270102t"></script>
+    <script src="content-mobile/reach.js?v=20270102t"></script>
+    <script src="content-mobile/list.js?v=20270102t"></script>
     <script src="stickers.js"></script>
 
     <!-- Floating Controls: ambient music + atmosphere mode -->

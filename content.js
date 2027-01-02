@@ -37,7 +37,7 @@ const CONTENT = {
     helloLearning: {
         title: `<strong>these days i’m learning:</strong>`,
         items: [
-            `how to detach my self worth from my appearance`,
+            `how to detach my self worth from my appearance<ul class="hello-sublist"><li>how to spend less money on clothes/shoes</li></ul>`,
             `how to keep the promises i make to myself`,
             `how to AI`,
             `<span class="link-menu"><button type="button" class="link-menu__trigger highlight lavender" aria-expanded="false" aria-haspopup="true">how to host well</button><span class="link-menu__panel" role="menu"><a role="menuitem" href="https://x.com/shraddhaha/status/2136480658331685040" target="_blank" rel="noopener">christmas party</a><a role="menuitem" href="https://x.com/shraddhaha/status/2121672841229971660" target="_blank" rel="noopener">potluck</a><a role="menuitem" href="https://x.com/shraddhaha/status/2111705041430311204" target="_blank" rel="noopener">garba night</a></span></span>`

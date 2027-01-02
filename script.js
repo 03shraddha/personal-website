@@ -1594,11 +1594,11 @@ function initRouting() {
 
     var offset = window.innerWidth <= 900 ? 80 : 0;
     // Preserve sub-paths like /work/experience; only normalize bare section paths
-    var correctPath = sectionId === 'hello' ? '/' : (PATH_TO_SECTION[path] ? path : '/' + sectionId);
+    var correctPath = path === '/' ? '/' : (PATH_TO_SECTION[path] ? path : '/' + sectionId);
 
     function doRoutingScroll() {
         _programmaticScrolling = true;
-        const scrollTop = sectionId === 'hello' ? 0 : targetSection.offsetTop - offset;
+        const scrollTop = path === '/' ? 0 : targetSection.offsetTop - offset;
         window.scrollTo({ top: scrollTop, behavior: 'instant' });
         requestAnimationFrame(() => {
             _programmaticScrolling = false;
@@ -1612,7 +1612,7 @@ function initRouting() {
 
     // Re-scroll after async content (projects from Supabase) may have injected DOM
     // and shifted the target section's offsetTop.
-    if (sectionId !== 'hello') {
+    if (path !== '/') {
         setTimeout(doRoutingScroll, 900);
     }
 
@@ -1684,6 +1684,17 @@ function updateScrollSpy(sections, navLinks) {
         currentSection = sections[0]?.id;
     }
 
+    // The room (first screen) sits above hello: keep the URL at '/' there.
+    const room = document.querySelector('.room');
+    const inRoom = !!room && scrollPosition < room.offsetHeight - offset;
+    if (inRoom) {
+        if (!_programmaticScrolling && _lastScrollSpySection !== 'room') {
+            _lastScrollSpySection = 'room';
+            history.replaceState(null, '', '/');
+        }
+        currentSection = currentSection || sections[0]?.id;
+    }
+
     if (currentSection && !_programmaticScrolling) {
         navLinks.forEach(link => {
             const linkSection = link.getAttribute('data-section');
@@ -1696,10 +1707,9 @@ function updateScrollSpy(sections, navLinks) {
 
         // Update URL as user scrolls, but skip during programmatic scrolls to avoid
         // briefly highlighting intermediate sections (e.g. work when navigating to thoughts)
-        if (!_programmaticScrolling && currentSection !== _lastScrollSpySection) {
+        if (!inRoom && !_programmaticScrolling && currentSection !== _lastScrollSpySection) {
             _lastScrollSpySection = currentSection;
-            const newPath = currentSection === 'hello' ? '/' : '/' + currentSection;
-            history.replaceState(null, '', newPath);
+            history.replaceState(null, '', '/' + currentSection);
         }
     }
 }
@@ -2017,8 +2027,7 @@ document.addEventListener('keydown', (e) => {
             behavior: 'smooth'
         });
 
-        const newPath = targetSection.id === 'hello' ? '/' : '/' + targetSection.id;
-        history.pushState(null, '', newPath);
+        history.pushState(null, '', '/' + targetSection.id);
 
         _programmaticScrollTimer = setTimeout(() => {
             _programmaticScrolling = false;
@@ -2584,6 +2593,7 @@ function initContentCalendar() {
     let contentEntries = [];
     let selectedCategory = 'article';
     let isLoading = true;
+    let selectedDate = null; // phone view: the day whose card is shown
 
     const monthNames = [
         'January', 'February', 'March', 'April', 'May', 'June',
@@ -2690,6 +2700,13 @@ function initContentCalendar() {
             contentEntries = [];
         }
         isLoading = false;
+        // Open on the latest entry (entries come newest first), not on today's month.
+        if (contentEntries.length) {
+            const latest = contentEntries[0].date;
+            currentYear = +latest.slice(0, 4);
+            currentMonth = +latest.slice(5, 7) - 1;
+            selectedDate = latest;
+        }
         renderCalendar();
     }
 
@@ -2737,79 +2754,78 @@ function initContentCalendar() {
         const today = new Date();
         const todayStr = formatDate(today.getFullYear(), today.getMonth(), today.getDate());
 
+        const isPhone = window.matchMedia('(max-width: 700px)').matches;
+        const esc = t => String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
         let html = '';
 
-        // Empty cells for days before first of month
-        for (let i = 0; i < firstDay; i++) {
-            html += '<div class="calendar-day empty"></div>';
+        if (!isPhone) {
+            // Desktop: a month grid with every full title in the cell.
+            calendarGrid.className = 'calendar-grid cal-month';
+            for (let i = 0; i < firstDay; i++) html += '<div class="cal-cell is-empty"></div>';
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateStr = formatDate(currentYear, currentMonth, day);
+                const entries = getEntriesForDate(dateStr);
+                html += `<div class="cal-cell${entries.length ? ' has-content' : ''}" data-date="${dateStr}">
+                    <span class="cal-num${dateStr === todayStr ? ' is-today' : ''}">${day}</span>
+                    ${entries.map(e => `<a class="cal-event cat-${esc(e.category)}" href="${esc(e.url)}" target="_blank" rel="noopener" title="${esc(host(e.url))}">${esc(e.title)}</a>`).join('')}
+                </div>`;
+            }
+            const trailing = (7 - ((firstDay + daysInMonth) % 7)) % 7;
+            for (let i = 0; i < trailing; i++) html += '<div class="cal-cell is-empty"></div>';
+            calendarGrid.innerHTML = html;
+            const card = document.getElementById('cal-day-card');
+            if (card) card.hidden = true;
+            return;
         }
 
-        // Days of the month
+        // Phone: a small grid with a dot on each day that has something, and one card for the chosen day.
+        calendarGrid.className = 'calendar-grid cal-dots';
+        const monthDays = [];
+        for (let day = 1; day <= daysInMonth; day++) {
+            const dateStr = formatDate(currentYear, currentMonth, day);
+            if (getEntriesForDate(dateStr).length) monthDays.push(dateStr);
+        }
+        if (!selectedDate || !monthDays.includes(selectedDate)) selectedDate = monthDays[monthDays.length - 1] || null;
+
+        for (let i = 0; i < firstDay; i++) html += '<div></div>';
         for (let day = 1; day <= daysInMonth; day++) {
             const dateStr = formatDate(currentYear, currentMonth, day);
             const entries = getEntriesForDate(dateStr);
-            const isToday = dateStr === todayStr;
-            const hasContent = entries.length > 0;
-
-            let classes = 'calendar-day';
-            if (isToday) classes += ' today';
-            if (hasContent) classes += ' has-content';
-
-            let dotsHtml = '';
-            if (hasContent) {
-                // Show up to 4 dots
-                const displayEntries = entries.slice(0, 4);
-                dotsHtml = '<div class="calendar-day-dots">';
-                displayEntries.forEach(entry => {
-                    dotsHtml += `<span class="content-dot ${entry.category}"></span>`;
-                });
-                if (entries.length > 4) {
-                    dotsHtml += `<span class="content-dot" style="background: var(--color-text-muted)"></span>`;
-                }
-                dotsHtml += '</div>';
-            }
-
-            // Tooltip with titles
-            let tooltipHtml = '';
-            if (hasContent) {
-                const titles = entries.map(e => e.title).slice(0, 2);
-                let tooltipText = titles.join(', ');
-                if (entries.length > 2) tooltipText += ` +${entries.length - 2} more`;
-                tooltipHtml = `<div class="calendar-day-tooltip">${tooltipText}</div>`;
-            }
-
-            html += `
-                <div class="${classes}" data-date="${dateStr}">
-                    <span class="calendar-day-number">${day}</span>
-                    ${dotsHtml}
-                    ${tooltipHtml}
-                </div>
-            `;
+            const todayCls = dateStr === todayStr ? ' is-today' : '';
+            html += entries.length
+                ? `<button type="button" class="cal-day${dateStr === selectedDate ? ' is-on' : ''}${todayCls}" data-date="${dateStr}" aria-label="${formatDateDisplay(dateStr)}"><span>${day}</span><i class="cat-${esc(entries[0].category)}"></i></button>`
+                : `<div class="cal-day is-blank${todayCls}"><span>${day}</span></div>`;
         }
-
-        // Trailing empty cells to complete the last row (ensures uniform row height)
-        const totalCells = firstDay + daysInMonth;
-        const trailingCells = (7 - (totalCells % 7)) % 7;
-        for (let i = 0; i < trailingCells; i++) {
-            html += '<div class="calendar-day empty"></div>';
-        }
-
         calendarGrid.innerHTML = html;
 
-        // Add click handlers to days - switch to list view and scroll to date
-        calendarGrid.querySelectorAll('.calendar-day:not(.empty)').forEach(dayEl => {
-            dayEl.addEventListener('click', () => {
-                // On touch devices, briefly show tooltip as visual feedback before switching
-                if (window.matchMedia('(max-width: 600px)').matches && dayEl.querySelector('.calendar-day-tooltip')) {
-                    document.querySelectorAll('.calendar-day.tooltip-active').forEach(d => d.classList.remove('tooltip-active'));
-                    dayEl.classList.add('tooltip-active');
-                    clearTimeout(dayEl._tooltipTimer);
-                    dayEl._tooltipTimer = setTimeout(() => dayEl.classList.remove('tooltip-active'), 1200);
-                }
-                const dateStr = dayEl.dataset.date;
-                switchToListViewWithHighlight(dateStr);
-            });
-        });
+        let card = document.getElementById('cal-day-card');
+        if (!card) {
+            card = document.createElement('div');
+            card.id = 'cal-day-card';
+            calendarGrid.insertAdjacentElement('afterend', card);
+        }
+        card.hidden = false;
+        if (!selectedDate) {
+            card.className = 'cal-card is-none';
+            card.innerHTML = `<p class="cal-hint">nothing this month yet</p>`;
+        } else {
+            const entries = getEntriesForDate(selectedDate);
+            const k = monthDays.indexOf(selectedDate);
+            card.className = `cal-card cat-${esc(entries[0].category)}`;
+            card.innerHTML = `<p class="cal-hint">tap a date with a dot</p>
+                <div class="cal-card-body">
+                    <div class="cal-card-date">${new Date(selectedDate + 'T00:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</div>
+                    ${entries.map(e => `<a class="cal-card-title" href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}<small>${esc(e.category)} · ${esc(host(e.url))}</small></a>`).join('')}
+                    <div class="cal-card-nav">
+                        <button type="button" data-go="${monthDays[k - 1] || ''}" ${k <= 0 ? 'disabled' : ''}>‹ earlier</button>
+                        <button type="button" data-go="${monthDays[k + 1] || ''}" ${k >= monthDays.length - 1 ? 'disabled' : ''}>later ›</button>
+                    </div>
+                </div>`;
+        }
+        const pick = d => { if (d) { selectedDate = d; renderCalendar(); } };
+        calendarGrid.querySelectorAll('button.cal-day').forEach(b => b.addEventListener('click', () => pick(b.dataset.date)));
+        card.querySelectorAll('.cal-card-nav button').forEach(b => b.addEventListener('click', () => pick(b.dataset.go)));
     }
 
     function setViewToggleActive(view) {
@@ -3402,6 +3418,9 @@ function initContentCalendar() {
         }
     });
 
+    // Switch between the desktop grid and the phone view when the screen size crosses 700px.
+    window.matchMedia('(max-width: 700px)').addEventListener('change', renderCalendar);
+
     // Render calendar immediately (empty), then load data
     renderCalendar();
 
@@ -3419,6 +3438,7 @@ function initCoffee() {
         const u = new URL(CONTENT.coffeeUrl);
         if (u.protocol === 'https:') link.href = u.href;
     } catch (err) { /* keep the default link */ }
+
 }
 
 /**

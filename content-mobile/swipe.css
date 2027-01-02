@@ -1,0 +1,29 @@
+/* content section on phones: swipe */
+/* Swipe left or right on the calendar to change the month. The JS is in swipe.js. */
+@media (max-width: 700px) {
+    /* The browser keeps vertical scroll. Horizontal moves come to the swipe code. */
+    #content-calendar-view #calendar-grid,
+    #content-calendar-view #cal-day-card {
+        touch-action: pan-y;
+    }
+
+    #content-calendar-view #calendar-grid.swipe-drag {
+        will-change: transform;
+    }
+
+    /* Snap back, or the slide-in of the new month. */
+    #content-calendar-view #calendar-grid.swipe-settle {
+        transition:
+            transform 200ms cubic-bezier(0.23, 1, 0.32, 1),
+            opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+}
+
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+    #content-calendar-view #calendar-grid.swipe-drag,
+    #content-calendar-view #calendar-grid.swipe-settle {
+        transform: none !important;
+        opacity: 1 !important;
+        transition: none !important;
+    }
+}

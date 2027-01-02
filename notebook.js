@@ -16,8 +16,25 @@
     if (title.classList.contains('hand-title')) return;
     title.classList.add('hand-title');
     var ink = wrapInk(title);
-    var chars = (ink.textContent || '').length;
-    title.style.setProperty('--write-ms', Math.min(1100, Math.max(500, chars * 48)) + 'ms');
+    // Split the text into one span per letter, so the title can be typed out.
+    var n = 0;
+    var walker = document.createTreeWalker(ink, NodeFilter.SHOW_TEXT);
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (node) {
+      var frag = document.createDocumentFragment();
+      Array.from(node.textContent).forEach(function (ch) {
+        var span = document.createElement('span');
+        span.className = 'hand-ch';
+        span.textContent = ch;
+        span.style.setProperty('--i', n++);
+        frag.appendChild(span);
+      });
+      node.parentNode.replaceChild(frag, node);
+    });
+    title.setAttribute('aria-label', ink.textContent);
+    // Short titles type a little slower per letter, long ones a little faster.
+    title.style.setProperty('--step', Math.round(Math.min(90, Math.max(38, 900 / Math.max(n, 1)))) + 'ms');
 
   }
 
@@ -41,13 +58,14 @@
     }
 
     var byTitle = new Map(items.map(function (it) { return [it.title, it]; }));
+    // Type the title when most of it is on screen. Clear it once it is fully off screen,
+    // so it types again when the reader scrolls back, up or down.
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        write(byTitle.get(e.target));
-        io.unobserve(e.target);
+        if (e.intersectionRatio >= 0.6) write(byTitle.get(e.target));
+        else if (!e.isIntersecting) e.target.classList.remove('is-written');
       });
-    }, { rootMargin: '0px 0px -15% 0px', threshold: 0.6 });
+    }, { rootMargin: '0px 0px -15% 0px', threshold: [0, 0.6] });
     items.forEach(function (it) { io.observe(it.title); });
   }
 
@@ -65,3 +83,4 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();
+
