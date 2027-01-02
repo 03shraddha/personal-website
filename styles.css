@@ -43,7 +43,7 @@
 
 html {
     scroll-behavior: smooth;
-    font-size: clamp(16px, 1.1vw, 19px);
+    font-size: clamp(17px, calc(1.1vw + 1px), 20px); /* +1px across the site; every rem size scales with it */
     overflow-x: clip;
     -webkit-text-size-adjust: 100%; /* Prevent iOS from auto-scaling text */
     text-size-adjust: 100%;
@@ -1551,7 +1551,7 @@ a, button, .tab, .highlight, [role="button"] {
     border: 1px solid var(--color-text);
     border-radius: 100px;
     color: var(--color-text);
-    font-size: 17px;
+    font-size: 18px;
     font-family: inherit;
     cursor: pointer;
     padding: 12px 28px;
@@ -1604,7 +1604,7 @@ a, button, .tab, .highlight, [role="button"] {
 
     .projects-nav-prev,
     .projects-nav-next {
-        font-size: 17px;
+        font-size: 18px;
         padding: 11px 24px;
     }
 }
@@ -2490,7 +2490,7 @@ a, button, .tab, .highlight, [role="button"] {
 @media (max-width: 600px) {
     /* Slightly larger base font for comfortable reading on phones */
     html {
-        font-size: 17px;
+        font-size: 18px;
     }
 
     /* Nav refinements for smaller screens */
@@ -4915,7 +4915,7 @@ a .reveal-word {
 /* Extra small screens (375px and below) */
 @media (max-width: 375px) {
     html {
-        font-size: 16px;
+        font-size: 17px;
     }
 
     .main-content {
@@ -5762,7 +5762,7 @@ button, [role="button"], .tab, .category-pill {
 
     .projects-nav-prev,
     .projects-nav-next {
-        font-size: 15px;
+        font-size: 16px;
         padding: 9px 14px;
     }
 }

@@ -18,6 +18,60 @@
     });
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
+  /*
+   * Slow orbit: the six objects travel round the title on an ellipse, one lap every LAP_MS.
+   * The objects stay upright. The orbit pauses while the pointer is on an object (so it is
+   * easy to click), while a finger is down, while the room is off screen or the tab is hidden,
+   * and it never runs when the visitor asks for reduced motion.
+   */
+  var LAP_MS = 150000;
+  function orbit() {
+    var room = document.querySelector('.room');
+    var items = room ? Array.prototype.slice.call(room.querySelectorAll('.room-item')) : [];
+    if (!items.length) return;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var phone = window.matchMedia('(max-width: 900px)');
+    // Ellipse sized from the room itself, so the objects always pass clear of the title.
+    var box = { w: 0, h: 0 }, title = room.querySelector('.room-title');
+    function measure() { box.w = room.clientWidth; box.h = room.clientHeight; }
+    var angle = 0, last = 0, held = false, visible = true;
+    function place() {
+      var small = phone.matches, tw = title ? title.offsetWidth / 2 : 0;
+      var cx = box.w / 2, cy = box.h * (small ? 0.465 : 0.465);
+      var rx = Math.max(tw + (small ? 44 : 76), Math.min(box.w / 2 - (small ? 54 : 64), box.w * 0.4));
+      var ry = box.h * (small ? 0.27 : 0.33);
+      // A slightly squared ellipse (power 0.7), so the objects also clear the title's corners.
+      function sq(v) { return (v < 0 ? -1 : 1) * Math.pow(Math.abs(v), 0.7); }
+      items.forEach(function (item, i) {
+        var a = angle + i * Math.PI / 3; // clockwise from the top, in sidebar order
+        item.style.left = (cx + rx * sq(Math.sin(a))).toFixed(1) + 'px';
+        item.style.top = (cy - ry * sq(Math.cos(a))).toFixed(1) + 'px';
+      });
+    }
+    measure(); place();
+    window.addEventListener('resize', function () { measure(); place(); });
+    function tick(t) {
+      if (last && !held && visible && !reduce.matches && !document.hidden) {
+        angle += Math.min(t - last, 100) / LAP_MS * Math.PI * 2;
+        place();
+      }
+      last = t;
+      requestAnimationFrame(tick);
+    }
+    items.forEach(function (item) {
+      item.addEventListener('pointerenter', function () { held = true; });
+      item.addEventListener('pointerleave', function () { held = false; });
+    });
+    room.addEventListener('touchstart', function () { held = true; }, { passive: true });
+    room.addEventListener('touchend', function () { setTimeout(function () { held = false; }, 1200); }, { passive: true });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(room);
+    }
+    phone.addEventListener('change', place);
+    requestAnimationFrame(tick);
+  }
+
+  function start() { init(); orbit(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
 })();

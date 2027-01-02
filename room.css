@@ -24,7 +24,7 @@
     transform: translate(-50%, -50%);
     margin: 0;
     font-family: var(--font-body);
-    font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+    font-size: clamp(1.45rem, 2.6vw, 2.1rem);
     font-weight: 500;
     letter-spacing: -0.01em;
     line-height: 1.15;
@@ -154,6 +154,12 @@
 }
 
 /* ---------- Phones and small tablets ---------- */
+/* Long labels wrap to two short lines, so a label never reaches the title as it orbits. */
+.room-label { max-width: 110px; white-space: normal; text-align: center; line-height: 1.2; }
+@media (max-width: 900px) {
+    .room-label { max-width: 96px; }
+}
+
 @media (max-width: 900px) {
     .room {
         margin-left: 0;
@@ -176,7 +182,7 @@
 
     .room-title {
         top: 47%;
-        font-size: 1.5rem;
+        font-size: 1.2rem;
     }
 
     /* Sit above the floating social bar. */

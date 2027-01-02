@@ -1,0 +1,65 @@
+/* ===================================
+   Phone reading comfort (<= 768px). Desktop is not changed.
+   Ten small fixes from the phone audit, numbered to match the notes.
+   =================================== */
+@media (max-width: 768px) {
+
+    /* 1. A soft paper band behind the fixed menu and mode buttons, so text slides
+          under a clean edge and never collides with the buttons. */
+    .phone-topbar {
+        position: fixed;
+        top: 0; left: 0; right: 0;
+        height: calc(76px + env(safe-area-inset-top, 0px));
+        z-index: 90;
+        pointer-events: none;
+        background: linear-gradient(to bottom, #faf9f4 0, #faf9f4 62%, rgba(250, 249, 244, 0));
+    }
+    body.mode-sunny .phone-topbar { display: none; }
+    main section, .room { scroll-margin-top: 84px; }
+
+    /* 2. Even side margins: a slimmer spine, and the text starts well clear of it. */
+    body:not(.mode-sunny)::after { width: 11px; background-size: 2px 100%, 1px 100%, 100% 100%; background-position: 4px 0, 6px 0, 0 0; }
+    .main-content { padding-left: 30px !important; padding-right: 22px !important; }
+
+    /* 3. More air between sections, and under each title. */
+    .main-content .section { padding-bottom: 96px; }
+    .section-title { margin-bottom: 14px; }
+
+    /* 4. Calmer text rhythm: line height 1.6 (the research range for phone body text) and clear paragraph gaps. */
+    .main-content p, .main-content li { line-height: 1.6; }
+    .main-content p + p { margin-top: 0.9em; }
+
+    /* 5. One bullet style everywhere: the "learn about me" list matches the hello list,
+          and each source link sits on its own line, lined up with the text. */
+    .learn-about-list li { padding-left: 22px; margin-bottom: 16px; }
+    .learn-about-list li::before { top: 0.5em; }
+    .learn-about-list em { display: block; margin: 2px 0 0; }
+
+    /* 6. Tab pills keep every label on one line. */
+    .tabs .tab, .thoughts-toggle-btn, .view-toggle-btn, .content-type-toggle button {
+        white-space: nowrap;
+        font-size: 0.74rem;
+        letter-spacing: -0.01em;
+        padding-left: 4px;
+        padding-right: 4px;
+        min-width: 0;
+    }
+
+    /* 7. No scroll boxes inside the page: writing and video lists flow with the page. */
+    .thoughts-posts-list, .video-list { max-height: none; overflow: visible; }
+
+    /* 8. The bottom social bar hides while you read down and comes back when you scroll up (see phone.js). */
+    .social-links { transition: transform 240ms cubic-bezier(0.23, 1, 0.32, 1), opacity 200ms ease; }
+    body.bar-hidden .social-links { transform: translate(-50%, 160%); opacity: 0; }
+    .main-content { padding-bottom: 120px !important; }
+
+    /* 9. Stronger grey for secondary text: #888 on paper is about 3.3:1, #6b6760 passes WCAG AA (about 5.4:1). */
+    body:not(.mode-sunny) { --color-text-muted: #6b6760; }
+
+    /* 10. Handwritten titles fit on one or two tidy lines. */
+    .section-title.hand-title { font-size: 1.7rem; line-height: 1.15; }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+    .social-links { transition: opacity 200ms ease; }
+}
