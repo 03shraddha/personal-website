@@ -191,12 +191,21 @@
   // Wide view: small letterhead bands at the top and the bottom.
   function bands(c, f) {
     c.fillStyle = INK;
-    var size = 19, lh = 29 * u;
+    // Phones get bigger letterhead text, so it stays readable.
+    var size = W < 700 ? 25 : 19, lh = 29 * (size / 19) * u;
     var colW = blockWidth(c, size) / u;
     // Rows 140-160 units apart: above the title going up, below it going down.
     var rows = [], k, half = H / 2 / u;
-    for (k = 0; -330 - k * 140 > -half - 60; k++) rows.unshift([-330 - k * 140, k % 2 ? colW * 0.08 : -colW * 0.42]);
-    for (k = 0; 150 + k * 160 < half + 20; k++) rows.push([150 + k * 160, k % 2 ? colW * 0.08 : -colW * 0.42]);
+    if (W < 700) {
+      // Phones: stack blocks above and below the title, with clear space around it.
+      var t = layoutTitle(c), pitch = 6.2 * lh / u, gap = 1.6 * lh / u;
+      var top = (t.box[1] - cy()) / u - gap - 4 * lh / u, bottom = (t.box[1] + t.box[3] - cy()) / u + gap + lh / u;
+      for (k = 0; top - k * pitch + 4 * lh / u > -half; k++) rows.unshift([top - k * pitch, k % 2 ? colW * 0.08 : -colW * 0.42]);
+      for (k = 0; bottom + k * pitch - lh / u < half; k++) rows.push([bottom + k * pitch, k % 2 ? colW * 0.08 : -colW * 0.42]);
+    } else {
+      for (k = 0; -330 - k * 140 > -half - 60; k++) rows.unshift([-330 - k * 140, k % 2 ? colW * 0.08 : -colW * 0.42]);
+      for (k = 0; 150 + k * 160 < half + 20; k++) rows.push([150 + k * 160, k % 2 ? colW * 0.08 : -colW * 0.42]);
+    }
     var r = rng(91);
     rows.forEach(function (row, ri) {
       for (var col = -2; col <= 2; col++) {
@@ -215,7 +224,8 @@
     c.font = font(size, TITLE_WEIGHT);
     var widest = Math.max.apply(null, TITLE.map(function (t) { return c.measureText(t).width; }));
     var maxW = W * (W < 700 ? 0.86 : 0.6);
-    if (widest > maxW) size = size * maxW / widest;
+    // On phones the title fills the width; on bigger screens it only shrinks to fit.
+    if (widest > maxW || W < 700) size = size * maxW / widest;
     c.font = font(size, TITLE_WEIGHT);
     var track = TITLE_TRACK * size * u;
     var letters = [], word = 0;

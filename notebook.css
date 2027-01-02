@@ -1,0 +1,150 @@
+/* ===================================
+   Notebook look: warm off-white paper, stitched spine, handwritten section titles. Off in "sunny" mode, which has its own background.
+   =================================== */
+
+body:not(.mode-sunny) {
+    /* Paper palette: change these to retint the whole notebook. */
+    --paper: #faf9f4;
+    --paper-card: #fdfdfa;
+    --paper-edge: #ebe8e0;
+    --paper-cell: #fffffd;
+    --paper-cell-edge: #ddd9cf;
+    --paper-win: #e3e0d8;
+    --paper-grain: 0.45;
+    --color-bg: var(--paper);
+    /* Cards are a lighter sheet of the same paper, not pure white. */
+    --color-card-bg: var(--paper-card);
+    --color-border: var(--paper-edge);
+    --paper-ink: #2b2b2b;
+    background-color: var(--paper);
+}
+
+/* Paper grain and the spine sit in one fixed layer behind the page. */
+body:not(.mode-sunny)::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: var(--paper-grain, 1);
+    background-image:
+        /* soft darkening at the edges, like a scanned page */
+        radial-gradient(ellipse 120% 90% at 55% 45%, rgba(0, 0, 0, 0) 60%, rgba(120, 105, 80, 0.07) 100%),
+        /* paper fibres */
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.40 0 0 0 0 0.30 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+        /* larger blotches so the colour is not flat */
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.48 0 0 0 0 0.35 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E");
+}
+
+/* The spine: a fold line with stitches, between the sidebar and the content. */
+@media (min-width: 769px) {
+    body:not(.mode-sunny)::after {
+        content: "";
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 223px;
+        width: 26px;
+        z-index: -1;
+        pointer-events: none;
+        background:
+            /* stitches: pale thread marks with a shadow on one side */
+            repeating-linear-gradient(to bottom,
+                transparent 0 56px,
+                rgba(255, 255, 255, 0.95) 56px 72px,
+                transparent 72px 80px) 12px 0 / 3px 100% no-repeat,
+            repeating-linear-gradient(to bottom,
+                transparent 0 57px,
+                rgba(70, 60, 45, 0.45) 57px 73px,
+                transparent 73px 80px) 15px 0 / 1.5px 100% no-repeat,
+            /* the fold: a dark crease with shade on both pages */
+            linear-gradient(to right,
+                rgba(0, 0, 0, 0) 0,
+                rgba(80, 68, 50, 0.07) 6px,
+                rgba(80, 68, 50, 0.20) 11px,
+                rgba(55, 46, 34, 0.42) 13px,
+                rgba(255, 255, 255, 0.55) 14.5px,
+                rgba(80, 68, 50, 0.16) 16px,
+                rgba(80, 68, 50, 0.05) 21px,
+                rgba(0, 0, 0, 0) 26px);
+    }
+}
+
+/* ---------- Handwritten section titles ---------- */
+
+.section-title.hand-title {
+    font-family: 'Shantell Sans', var(--font-body, 'Inter'), sans-serif;
+    font-weight: 500;
+    font-size: 2.1rem;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    color: var(--paper-ink, #2b2b2b);
+    position: relative;
+    display: inline-block;
+}
+
+.hand-title .hand-ink {
+    display: inline-block;
+    clip-path: inset(-10% 100% -20% -2%);
+}
+
+.hand-title.is-written .hand-ink {
+    clip-path: inset(-10% -2% -20% -2%);
+    transition: clip-path var(--write-ms, 900ms) cubic-bezier(0.45, 0.05, 0.55, 0.95);
+}
+
+@media (max-width: 768px) {
+    .section-title.hand-title { font-size: 1.85rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hand-title .hand-ink { clip-path: none; }
+}
+
+/* ---------- Components on paper ---------- */
+
+/* Project cards: a lift on hover, with no scale, so the card edges stay in line. */
+@media (hover: hover) {
+    body:not(.mode-sunny) .project-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(90, 75, 55, 0.12);
+    }
+}
+
+/* The slice of the next or previous page of cards fades into the paper.
+   Only on wide screens: phones show one full page with no slice (see script.js). */
+@media (min-width: 901px) {
+    body:not(.mode-sunny) .projects-carousel-wrapper:not(.at-end) {
+        -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 72px), transparent);
+                mask-image: linear-gradient(to right, #000 calc(100% - 72px), transparent);
+    }
+    body:not(.mode-sunny) .projects-carousel-wrapper.has-prev.at-end {
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 72px);
+                mask-image: linear-gradient(to right, transparent, #000 72px);
+    }
+    body:not(.mode-sunny) .projects-carousel-wrapper.has-prev:not(.at-end) {
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 72px, #000 calc(100% - 72px), transparent);
+                mask-image: linear-gradient(to right, transparent, #000 72px, #000 calc(100% - 72px), transparent);
+    }
+}
+
+/* Calendar: day cells are lighter than the paper, with a clear edge. */
+body:not(.mode-sunny) .calendar-day:not(.empty):not(.today) {
+    background: var(--paper-cell);
+    border-color: var(--paper-cell-edge);
+}
+
+/* Guestbook: the Windows 95 notepad in warm paper tones. */
+body:not(.mode-sunny) .win95-notepad,
+body:not(.mode-sunny) .win95-menubar,
+body:not(.mode-sunny) .win95-footer {
+    background: var(--paper-win);
+}
+body:not(.mode-sunny) .win95-notepad {
+    border-color: var(--paper-card);
+    box-shadow: 2px 2px 0 rgba(90, 75, 55, 0.25);
+}
+body:not(.mode-sunny) .win95-editor,
+body:not(.mode-sunny) .win95-input {
+    background: var(--paper-cell);
+}

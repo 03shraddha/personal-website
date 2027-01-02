@@ -347,6 +347,8 @@ const CONTENT = {
         { text: "In life, the challenge is not so much to figure out how best to play the game; the challenge is to figure out what game you’re playing.", by: "Kwame Anthony Appiah" },
         { text: "Acquire skills at a rate that intimidates people. Keep advancing. More methodical. Cleaner. Fundamentals. Abuse your natural talent. Iterate, over and over. Again. Inspire everyone on your team; demoralise those that oppose you — they should be worried. Their concern should grow.", by: "BONESAW (@BonesawMD)",
           url: "https://x.com/BonesawMD/status/2128857041401679986", linkLabel: "see the original tweet" },
+        { text: "Writing down your thoughts is both necessary and harmful. It leads to eccentricity, narcissism, preserves what should be let go. On the other hand, these notes intensify the inner life, which, left unexpressed, slips through your fingers. If only I could find a better kind of journal, humbler, one that would preserve the same thoughts, the same flesh of life, which is worth saving. Moreover the writer invents himself [or herself] as a character in this form. He shapes himself from the shards of the everyday, from the truth of that daily life. Which is also a truth not to be scorned.", by: "Anna Kamienska, In That Great River: A Notebook, trans. Clare Cavanagh, Poetry (June 2010)",
+          url: "https://www.poetryfoundation.org/poetrymagazine/articles/69535/in-that-great-river-a-notebook", linkLabel: "read the notebook" },
     ],
 
     // ==========================================
