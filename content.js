@@ -332,6 +332,8 @@ const CONTENT = {
     // { text, by, url (original), linkLabel, more: true if the text is cut short }
     // ==========================================
     quotes: [
+        { text: "\u201cAs you start to walk on the way, the way appears.\u201d Clarity doesn\u2019t come before action. It comes from action.", by: "Rumi",
+          url: "https://d2w9rnfcy7mm78.cloudfront.net/54653654/original_8402b9b4d10383fad0871afc38249ac0.jpg?1797853733?bc=0", linkLabel: "see the source" },
         { text: "Climb mountains not so the world can see you, but so you can see the world.", by: "David McCullough Jr.",
           url: "https://www.goodreads.com/quotes/8556799-climb-mountains-not-so-the-world-can-see-you-but", linkLabel: "see the source" },
         { text: "you dont skip the shower just because you dont have soap, or warm water, or perfect circumstances. rinsing off, even poorly, even miserably, beats being a stench aura grease monkey. so why do you do it with everything else that matters? you skip the thing because it cant be\u2026", by: "dante (@dantefofante)",

@@ -37,13 +37,28 @@
     var angle = 0, last = 0, held = false, visible = true;
     function place() {
       var small = phone.matches, tw = title ? title.offsetWidth / 2 : 0;
-      var cx = box.w / 2, cy = box.h * (small ? 0.465 : 0.465);
+      var cx = box.w / 2;
       var rx = Math.max(tw + (small ? 44 : 76), Math.min(box.w / 2 - (small ? 54 : 64), box.w * 0.4));
-      var ry = box.h * (small ? 0.27 : 0.33);
+      // Vertical room for the orbit: below the fixed top buttons (phones) and above the
+      // "click one to visit / scroll to read more" hints, measured on the page itself.
+      var rr = room.getBoundingClientRect();
+      var hints = room.querySelector('.room-hints');
+      var topLimit = small ? 72 : 12;
+      var bottomLimit = hints ? hints.getBoundingClientRect().top - rr.top - 12 : box.h - 12;
+      var half = 0, below = 0;
+      items.forEach(function (it) {
+        var size = it.offsetWidth; half = Math.max(half, size / 2);
+        below = Math.max(below, it.offsetHeight - size / 2);
+      });
+      var lo = topLimit + half, hi = bottomLimit - below;
+      var cy = (lo + hi) / 2;
+      var ry = Math.max(0, Math.min(box.h * (small ? 0.3 : 0.33), (hi - lo) / 2));
+      if (title) title.style.top = cy.toFixed(1) + 'px'; // keep the title in the middle of the orbit
       // A slightly squared ellipse (power 0.7), so the objects also clear the title's corners.
       function sq(v) { return (v < 0 ? -1 : 1) * Math.pow(Math.abs(v), 0.7); }
+      var step = Math.PI * 2 / items.length;
       items.forEach(function (item, i) {
-        var a = angle + i * Math.PI / 3; // clockwise from the top, in sidebar order
+        var a = angle + i * step; // clockwise from the top, in sidebar order
         item.style.left = (cx + rx * sq(Math.sin(a))).toFixed(1) + 'px';
         item.style.top = (cy - ry * sq(Math.cos(a))).toFixed(1) + 'px';
       });

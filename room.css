@@ -198,3 +198,10 @@
         content: none;
     }
 }
+
+/* Short phone screens (Safari with its toolbars): a smaller title leaves room for the orbit. */
+@media (max-width: 900px) and (max-height: 740px) {
+    .room-title { font-size: 1.05rem; }
+    .room-item { --size: 66px; --img-h: 48px; gap: 3px; }
+    .room-label { max-width: 90px; font-size: 0.65rem; line-height: 1.15; }
+}
